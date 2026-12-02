@@ -15,6 +15,17 @@ enum InvitationStatus {
   CANCELLED
 }
 
+enum MemoryMediaUploadStatus {
+  PENDING
+  COMPLETED
+  EXPIRED
+}
+
+enum MemoryMediaDeletionStatus {
+  PENDING
+  FAILED
+}
+
 enum BoardStatus {
   ACTIVE
   ARCHIVED
@@ -91,6 +102,10 @@ model Board {
   members    BoardMember[]
   memories   Memory[]
 
+  storageUsedBytes     Int                 @default(0) @map("storage_used_bytes")
+  storageReservedBytes Int                 @default(0) @map("storage_reserved_bytes")
+  mediaUploads         MemoryMediaUpload[]
+
   @@index([status, createdAt])
   @@map("boards")
 }
@@ -122,10 +137,11 @@ model Memory {
   createdAt  DateTime @default(now()) @map("created_at")
   updatedAt  DateTime @updatedAt @map("updated_at")
 
-  board  Board         @relation(fields: [boardId], references: [id], onDelete: Restrict)
-  author User          @relation(fields: [authorId], references: [id], onDelete: Restrict)
-  media  MemoryMedia[]
-  notes  MemoryNote[]
+  board   Board               @relation(fields: [boardId], references: [id], onDelete: Restrict)
+  author  User                @relation(fields: [authorId], references: [id], onDelete: Restrict)
+  media   MemoryMedia[]
+  notes   MemoryNote[]
+  uploads MemoryMediaUpload[]
 
   @@unique([boardId, position])
   @@index([boardId, memoryDate])
@@ -143,10 +159,16 @@ model MemoryMedia {
   position    Int
   createdAt   DateTime  @default(now()) @map("created_at")
 
+  sizeBytes Int @default(0) @map("size_bytes")
+
+  deletionStatus      MemoryMediaDeletionStatus? @map("deletion_status")
+  deletionRequestedAt DateTime?                  @map("deletion_requested_at")
+
   memory Memory @relation(fields: [memoryId], references: [id], onDelete: Cascade)
 
   @@unique([memoryId, position])
   @@index([memoryId, mediaType])
+  @@index([deletionStatus, deletionRequestedAt])
   @@map("memory_media")
 }
 
@@ -186,4 +208,29 @@ model UserSession {
 
   @@index([expire], map: "IDX_session_expire")
   @@map("user_sessions")
+}
+
+model MemoryMediaUpload {
+  id          String                  @id @default(uuid()) @db.Uuid
+  memoryId    String                  @map("memory_id") @db.Uuid
+  storageKey  String                  @unique @map("storage_key") @db.VarChar(500)
+  mediaType   MediaType               @map("media_type")
+  contentType String                  @map("content_type") @db.VarChar(100)
+  sizeBytes   Int                     @map("size_bytes")
+  takenAt     DateTime?               @map("taken_at") @db.Date
+  description String?                 @db.VarChar(500)
+  position    Int
+  status      MemoryMediaUploadStatus @default(PENDING)
+  expiresAt   DateTime                @map("expires_at")
+  completedAt DateTime?               @map("completed_at")
+  createdAt   DateTime                @default(now()) @map("created_at")
+
+  memory Memory @relation(fields: [memoryId], references: [id], onDelete: Cascade)
+  board  Board  @relation(fields: [boardId], references: [id], onDelete: Cascade)
+
+  boardId String @map("board_id") @db.Uuid
+
+  @@index([boardId, status, expiresAt])
+  @@index([memoryId, status])
+  @@map("memory_media_uploads")
 }

@@ -28,10 +28,14 @@ export type AggregateBoard = {
 
 export type BoardAvgAggregateOutputType = {
   photoLimit: number | null
+  storageUsedBytes: number | null
+  storageReservedBytes: number | null
 }
 
 export type BoardSumAggregateOutputType = {
   photoLimit: number | null
+  storageUsedBytes: number | null
+  storageReservedBytes: number | null
 }
 
 export type BoardMinAggregateOutputType = {
@@ -43,6 +47,8 @@ export type BoardMinAggregateOutputType = {
   createdAt: Date | null
   updatedAt: Date | null
   archivedAt: Date | null
+  storageUsedBytes: number | null
+  storageReservedBytes: number | null
 }
 
 export type BoardMaxAggregateOutputType = {
@@ -54,6 +60,8 @@ export type BoardMaxAggregateOutputType = {
   createdAt: Date | null
   updatedAt: Date | null
   archivedAt: Date | null
+  storageUsedBytes: number | null
+  storageReservedBytes: number | null
 }
 
 export type BoardCountAggregateOutputType = {
@@ -65,16 +73,22 @@ export type BoardCountAggregateOutputType = {
   createdAt: number
   updatedAt: number
   archivedAt: number
+  storageUsedBytes: number
+  storageReservedBytes: number
   _all: number
 }
 
 
 export type BoardAvgAggregateInputType = {
   photoLimit?: true
+  storageUsedBytes?: true
+  storageReservedBytes?: true
 }
 
 export type BoardSumAggregateInputType = {
   photoLimit?: true
+  storageUsedBytes?: true
+  storageReservedBytes?: true
 }
 
 export type BoardMinAggregateInputType = {
@@ -86,6 +100,8 @@ export type BoardMinAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   archivedAt?: true
+  storageUsedBytes?: true
+  storageReservedBytes?: true
 }
 
 export type BoardMaxAggregateInputType = {
@@ -97,6 +113,8 @@ export type BoardMaxAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   archivedAt?: true
+  storageUsedBytes?: true
+  storageReservedBytes?: true
 }
 
 export type BoardCountAggregateInputType = {
@@ -108,6 +126,8 @@ export type BoardCountAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   archivedAt?: true
+  storageUsedBytes?: true
+  storageReservedBytes?: true
   _all?: true
 }
 
@@ -206,6 +226,8 @@ export type BoardGroupByOutputType = {
   createdAt: Date
   updatedAt: Date
   archivedAt: Date | null
+  storageUsedBytes: number
+  storageReservedBytes: number
   _count: BoardCountAggregateOutputType | null
   _avg: BoardAvgAggregateOutputType | null
   _sum: BoardSumAggregateOutputType | null
@@ -240,9 +262,12 @@ export type BoardWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Board"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Board"> | Date | string
   archivedAt?: Prisma.DateTimeNullableFilter<"Board"> | Date | string | null
+  storageUsedBytes?: Prisma.IntFilter<"Board"> | number
+  storageReservedBytes?: Prisma.IntFilter<"Board"> | number
   invitation?: Prisma.XOR<Prisma.InvitationNullableScalarRelationFilter, Prisma.InvitationWhereInput> | null
   members?: Prisma.BoardMemberListRelationFilter
   memories?: Prisma.MemoryListRelationFilter
+  mediaUploads?: Prisma.MemoryMediaUploadListRelationFilter
 }
 
 export type BoardOrderByWithRelationInput = {
@@ -254,9 +279,12 @@ export type BoardOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   archivedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  storageUsedBytes?: Prisma.SortOrder
+  storageReservedBytes?: Prisma.SortOrder
   invitation?: Prisma.InvitationOrderByWithRelationInput
   members?: Prisma.BoardMemberOrderByRelationAggregateInput
   memories?: Prisma.MemoryOrderByRelationAggregateInput
+  mediaUploads?: Prisma.MemoryMediaUploadOrderByRelationAggregateInput
 }
 
 export type BoardWhereUniqueInput = Prisma.AtLeast<{
@@ -271,9 +299,12 @@ export type BoardWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Board"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Board"> | Date | string
   archivedAt?: Prisma.DateTimeNullableFilter<"Board"> | Date | string | null
+  storageUsedBytes?: Prisma.IntFilter<"Board"> | number
+  storageReservedBytes?: Prisma.IntFilter<"Board"> | number
   invitation?: Prisma.XOR<Prisma.InvitationNullableScalarRelationFilter, Prisma.InvitationWhereInput> | null
   members?: Prisma.BoardMemberListRelationFilter
   memories?: Prisma.MemoryListRelationFilter
+  mediaUploads?: Prisma.MemoryMediaUploadListRelationFilter
 }, "id" | "invitationId">
 
 export type BoardOrderByWithAggregationInput = {
@@ -285,6 +316,8 @@ export type BoardOrderByWithAggregationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   archivedAt?: Prisma.SortOrderInput | Prisma.SortOrder
+  storageUsedBytes?: Prisma.SortOrder
+  storageReservedBytes?: Prisma.SortOrder
   _count?: Prisma.BoardCountOrderByAggregateInput
   _avg?: Prisma.BoardAvgOrderByAggregateInput
   _max?: Prisma.BoardMaxOrderByAggregateInput
@@ -304,6 +337,8 @@ export type BoardScalarWhereWithAggregatesInput = {
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Board"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Board"> | Date | string
   archivedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Board"> | Date | string | null
+  storageUsedBytes?: Prisma.IntWithAggregatesFilter<"Board"> | number
+  storageReservedBytes?: Prisma.IntWithAggregatesFilter<"Board"> | number
 }
 
 export type BoardCreateInput = {
@@ -314,9 +349,12 @@ export type BoardCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   archivedAt?: Date | string | null
+  storageUsedBytes?: number
+  storageReservedBytes?: number
   invitation?: Prisma.InvitationCreateNestedOneWithoutBoardInput
   members?: Prisma.BoardMemberCreateNestedManyWithoutBoardInput
   memories?: Prisma.MemoryCreateNestedManyWithoutBoardInput
+  mediaUploads?: Prisma.MemoryMediaUploadCreateNestedManyWithoutBoardInput
 }
 
 export type BoardUncheckedCreateInput = {
@@ -328,8 +366,11 @@ export type BoardUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   archivedAt?: Date | string | null
+  storageUsedBytes?: number
+  storageReservedBytes?: number
   members?: Prisma.BoardMemberUncheckedCreateNestedManyWithoutBoardInput
   memories?: Prisma.MemoryUncheckedCreateNestedManyWithoutBoardInput
+  mediaUploads?: Prisma.MemoryMediaUploadUncheckedCreateNestedManyWithoutBoardInput
 }
 
 export type BoardUpdateInput = {
@@ -340,9 +381,12 @@ export type BoardUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  storageUsedBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  storageReservedBytes?: Prisma.IntFieldUpdateOperationsInput | number
   invitation?: Prisma.InvitationUpdateOneWithoutBoardNestedInput
   members?: Prisma.BoardMemberUpdateManyWithoutBoardNestedInput
   memories?: Prisma.MemoryUpdateManyWithoutBoardNestedInput
+  mediaUploads?: Prisma.MemoryMediaUploadUpdateManyWithoutBoardNestedInput
 }
 
 export type BoardUncheckedUpdateInput = {
@@ -354,8 +398,11 @@ export type BoardUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  storageUsedBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  storageReservedBytes?: Prisma.IntFieldUpdateOperationsInput | number
   members?: Prisma.BoardMemberUncheckedUpdateManyWithoutBoardNestedInput
   memories?: Prisma.MemoryUncheckedUpdateManyWithoutBoardNestedInput
+  mediaUploads?: Prisma.MemoryMediaUploadUncheckedUpdateManyWithoutBoardNestedInput
 }
 
 export type BoardCreateManyInput = {
@@ -367,6 +414,8 @@ export type BoardCreateManyInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   archivedAt?: Date | string | null
+  storageUsedBytes?: number
+  storageReservedBytes?: number
 }
 
 export type BoardUpdateManyMutationInput = {
@@ -377,6 +426,8 @@ export type BoardUpdateManyMutationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  storageUsedBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  storageReservedBytes?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type BoardUncheckedUpdateManyInput = {
@@ -388,6 +439,8 @@ export type BoardUncheckedUpdateManyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  storageUsedBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  storageReservedBytes?: Prisma.IntFieldUpdateOperationsInput | number
 }
 
 export type BoardNullableScalarRelationFilter = {
@@ -404,10 +457,14 @@ export type BoardCountOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   archivedAt?: Prisma.SortOrder
+  storageUsedBytes?: Prisma.SortOrder
+  storageReservedBytes?: Prisma.SortOrder
 }
 
 export type BoardAvgOrderByAggregateInput = {
   photoLimit?: Prisma.SortOrder
+  storageUsedBytes?: Prisma.SortOrder
+  storageReservedBytes?: Prisma.SortOrder
 }
 
 export type BoardMaxOrderByAggregateInput = {
@@ -419,6 +476,8 @@ export type BoardMaxOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   archivedAt?: Prisma.SortOrder
+  storageUsedBytes?: Prisma.SortOrder
+  storageReservedBytes?: Prisma.SortOrder
 }
 
 export type BoardMinOrderByAggregateInput = {
@@ -430,10 +489,14 @@ export type BoardMinOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   archivedAt?: Prisma.SortOrder
+  storageUsedBytes?: Prisma.SortOrder
+  storageReservedBytes?: Prisma.SortOrder
 }
 
 export type BoardSumOrderByAggregateInput = {
   photoLimit?: Prisma.SortOrder
+  storageUsedBytes?: Prisma.SortOrder
+  storageReservedBytes?: Prisma.SortOrder
 }
 
 export type BoardScalarRelationFilter = {
@@ -513,6 +576,20 @@ export type BoardUpdateOneRequiredWithoutMemoriesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.BoardUpdateToOneWithWhereWithoutMemoriesInput, Prisma.BoardUpdateWithoutMemoriesInput>, Prisma.BoardUncheckedUpdateWithoutMemoriesInput>
 }
 
+export type BoardCreateNestedOneWithoutMediaUploadsInput = {
+  create?: Prisma.XOR<Prisma.BoardCreateWithoutMediaUploadsInput, Prisma.BoardUncheckedCreateWithoutMediaUploadsInput>
+  connectOrCreate?: Prisma.BoardCreateOrConnectWithoutMediaUploadsInput
+  connect?: Prisma.BoardWhereUniqueInput
+}
+
+export type BoardUpdateOneRequiredWithoutMediaUploadsNestedInput = {
+  create?: Prisma.XOR<Prisma.BoardCreateWithoutMediaUploadsInput, Prisma.BoardUncheckedCreateWithoutMediaUploadsInput>
+  connectOrCreate?: Prisma.BoardCreateOrConnectWithoutMediaUploadsInput
+  upsert?: Prisma.BoardUpsertWithoutMediaUploadsInput
+  connect?: Prisma.BoardWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BoardUpdateToOneWithWhereWithoutMediaUploadsInput, Prisma.BoardUpdateWithoutMediaUploadsInput>, Prisma.BoardUncheckedUpdateWithoutMediaUploadsInput>
+}
+
 export type BoardCreateWithoutInvitationInput = {
   id?: string
   name: string
@@ -521,8 +598,11 @@ export type BoardCreateWithoutInvitationInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   archivedAt?: Date | string | null
+  storageUsedBytes?: number
+  storageReservedBytes?: number
   members?: Prisma.BoardMemberCreateNestedManyWithoutBoardInput
   memories?: Prisma.MemoryCreateNestedManyWithoutBoardInput
+  mediaUploads?: Prisma.MemoryMediaUploadCreateNestedManyWithoutBoardInput
 }
 
 export type BoardUncheckedCreateWithoutInvitationInput = {
@@ -533,8 +613,11 @@ export type BoardUncheckedCreateWithoutInvitationInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   archivedAt?: Date | string | null
+  storageUsedBytes?: number
+  storageReservedBytes?: number
   members?: Prisma.BoardMemberUncheckedCreateNestedManyWithoutBoardInput
   memories?: Prisma.MemoryUncheckedCreateNestedManyWithoutBoardInput
+  mediaUploads?: Prisma.MemoryMediaUploadUncheckedCreateNestedManyWithoutBoardInput
 }
 
 export type BoardCreateOrConnectWithoutInvitationInput = {
@@ -561,8 +644,11 @@ export type BoardUpdateWithoutInvitationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  storageUsedBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  storageReservedBytes?: Prisma.IntFieldUpdateOperationsInput | number
   members?: Prisma.BoardMemberUpdateManyWithoutBoardNestedInput
   memories?: Prisma.MemoryUpdateManyWithoutBoardNestedInput
+  mediaUploads?: Prisma.MemoryMediaUploadUpdateManyWithoutBoardNestedInput
 }
 
 export type BoardUncheckedUpdateWithoutInvitationInput = {
@@ -573,8 +659,11 @@ export type BoardUncheckedUpdateWithoutInvitationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  storageUsedBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  storageReservedBytes?: Prisma.IntFieldUpdateOperationsInput | number
   members?: Prisma.BoardMemberUncheckedUpdateManyWithoutBoardNestedInput
   memories?: Prisma.MemoryUncheckedUpdateManyWithoutBoardNestedInput
+  mediaUploads?: Prisma.MemoryMediaUploadUncheckedUpdateManyWithoutBoardNestedInput
 }
 
 export type BoardCreateWithoutMembersInput = {
@@ -585,8 +674,11 @@ export type BoardCreateWithoutMembersInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   archivedAt?: Date | string | null
+  storageUsedBytes?: number
+  storageReservedBytes?: number
   invitation?: Prisma.InvitationCreateNestedOneWithoutBoardInput
   memories?: Prisma.MemoryCreateNestedManyWithoutBoardInput
+  mediaUploads?: Prisma.MemoryMediaUploadCreateNestedManyWithoutBoardInput
 }
 
 export type BoardUncheckedCreateWithoutMembersInput = {
@@ -598,7 +690,10 @@ export type BoardUncheckedCreateWithoutMembersInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   archivedAt?: Date | string | null
+  storageUsedBytes?: number
+  storageReservedBytes?: number
   memories?: Prisma.MemoryUncheckedCreateNestedManyWithoutBoardInput
+  mediaUploads?: Prisma.MemoryMediaUploadUncheckedCreateNestedManyWithoutBoardInput
 }
 
 export type BoardCreateOrConnectWithoutMembersInput = {
@@ -625,8 +720,11 @@ export type BoardUpdateWithoutMembersInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  storageUsedBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  storageReservedBytes?: Prisma.IntFieldUpdateOperationsInput | number
   invitation?: Prisma.InvitationUpdateOneWithoutBoardNestedInput
   memories?: Prisma.MemoryUpdateManyWithoutBoardNestedInput
+  mediaUploads?: Prisma.MemoryMediaUploadUpdateManyWithoutBoardNestedInput
 }
 
 export type BoardUncheckedUpdateWithoutMembersInput = {
@@ -638,7 +736,10 @@ export type BoardUncheckedUpdateWithoutMembersInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  storageUsedBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  storageReservedBytes?: Prisma.IntFieldUpdateOperationsInput | number
   memories?: Prisma.MemoryUncheckedUpdateManyWithoutBoardNestedInput
+  mediaUploads?: Prisma.MemoryMediaUploadUncheckedUpdateManyWithoutBoardNestedInput
 }
 
 export type BoardCreateWithoutMemoriesInput = {
@@ -649,8 +750,11 @@ export type BoardCreateWithoutMemoriesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   archivedAt?: Date | string | null
+  storageUsedBytes?: number
+  storageReservedBytes?: number
   invitation?: Prisma.InvitationCreateNestedOneWithoutBoardInput
   members?: Prisma.BoardMemberCreateNestedManyWithoutBoardInput
+  mediaUploads?: Prisma.MemoryMediaUploadCreateNestedManyWithoutBoardInput
 }
 
 export type BoardUncheckedCreateWithoutMemoriesInput = {
@@ -662,7 +766,10 @@ export type BoardUncheckedCreateWithoutMemoriesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   archivedAt?: Date | string | null
+  storageUsedBytes?: number
+  storageReservedBytes?: number
   members?: Prisma.BoardMemberUncheckedCreateNestedManyWithoutBoardInput
+  mediaUploads?: Prisma.MemoryMediaUploadUncheckedCreateNestedManyWithoutBoardInput
 }
 
 export type BoardCreateOrConnectWithoutMemoriesInput = {
@@ -689,8 +796,11 @@ export type BoardUpdateWithoutMemoriesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  storageUsedBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  storageReservedBytes?: Prisma.IntFieldUpdateOperationsInput | number
   invitation?: Prisma.InvitationUpdateOneWithoutBoardNestedInput
   members?: Prisma.BoardMemberUpdateManyWithoutBoardNestedInput
+  mediaUploads?: Prisma.MemoryMediaUploadUpdateManyWithoutBoardNestedInput
 }
 
 export type BoardUncheckedUpdateWithoutMemoriesInput = {
@@ -702,7 +812,86 @@ export type BoardUncheckedUpdateWithoutMemoriesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  storageUsedBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  storageReservedBytes?: Prisma.IntFieldUpdateOperationsInput | number
   members?: Prisma.BoardMemberUncheckedUpdateManyWithoutBoardNestedInput
+  mediaUploads?: Prisma.MemoryMediaUploadUncheckedUpdateManyWithoutBoardNestedInput
+}
+
+export type BoardCreateWithoutMediaUploadsInput = {
+  id?: string
+  name: string
+  status?: $Enums.BoardStatus
+  photoLimit?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  archivedAt?: Date | string | null
+  storageUsedBytes?: number
+  storageReservedBytes?: number
+  invitation?: Prisma.InvitationCreateNestedOneWithoutBoardInput
+  members?: Prisma.BoardMemberCreateNestedManyWithoutBoardInput
+  memories?: Prisma.MemoryCreateNestedManyWithoutBoardInput
+}
+
+export type BoardUncheckedCreateWithoutMediaUploadsInput = {
+  id?: string
+  name: string
+  status?: $Enums.BoardStatus
+  photoLimit?: number
+  invitationId?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  archivedAt?: Date | string | null
+  storageUsedBytes?: number
+  storageReservedBytes?: number
+  members?: Prisma.BoardMemberUncheckedCreateNestedManyWithoutBoardInput
+  memories?: Prisma.MemoryUncheckedCreateNestedManyWithoutBoardInput
+}
+
+export type BoardCreateOrConnectWithoutMediaUploadsInput = {
+  where: Prisma.BoardWhereUniqueInput
+  create: Prisma.XOR<Prisma.BoardCreateWithoutMediaUploadsInput, Prisma.BoardUncheckedCreateWithoutMediaUploadsInput>
+}
+
+export type BoardUpsertWithoutMediaUploadsInput = {
+  update: Prisma.XOR<Prisma.BoardUpdateWithoutMediaUploadsInput, Prisma.BoardUncheckedUpdateWithoutMediaUploadsInput>
+  create: Prisma.XOR<Prisma.BoardCreateWithoutMediaUploadsInput, Prisma.BoardUncheckedCreateWithoutMediaUploadsInput>
+  where?: Prisma.BoardWhereInput
+}
+
+export type BoardUpdateToOneWithWhereWithoutMediaUploadsInput = {
+  where?: Prisma.BoardWhereInput
+  data: Prisma.XOR<Prisma.BoardUpdateWithoutMediaUploadsInput, Prisma.BoardUncheckedUpdateWithoutMediaUploadsInput>
+}
+
+export type BoardUpdateWithoutMediaUploadsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumBoardStatusFieldUpdateOperationsInput | $Enums.BoardStatus
+  photoLimit?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  storageUsedBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  storageReservedBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  invitation?: Prisma.InvitationUpdateOneWithoutBoardNestedInput
+  members?: Prisma.BoardMemberUpdateManyWithoutBoardNestedInput
+  memories?: Prisma.MemoryUpdateManyWithoutBoardNestedInput
+}
+
+export type BoardUncheckedUpdateWithoutMediaUploadsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumBoardStatusFieldUpdateOperationsInput | $Enums.BoardStatus
+  photoLimit?: Prisma.IntFieldUpdateOperationsInput | number
+  invitationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  archivedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  storageUsedBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  storageReservedBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  members?: Prisma.BoardMemberUncheckedUpdateManyWithoutBoardNestedInput
+  memories?: Prisma.MemoryUncheckedUpdateManyWithoutBoardNestedInput
 }
 
 
@@ -713,11 +902,13 @@ export type BoardUncheckedUpdateWithoutMemoriesInput = {
 export type BoardCountOutputType = {
   members: number
   memories: number
+  mediaUploads: number
 }
 
 export type BoardCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   members?: boolean | BoardCountOutputTypeCountMembersArgs
   memories?: boolean | BoardCountOutputTypeCountMemoriesArgs
+  mediaUploads?: boolean | BoardCountOutputTypeCountMediaUploadsArgs
 }
 
 /**
@@ -744,6 +935,13 @@ export type BoardCountOutputTypeCountMemoriesArgs<ExtArgs extends runtime.Types.
   where?: Prisma.MemoryWhereInput
 }
 
+/**
+ * BoardCountOutputType without action
+ */
+export type BoardCountOutputTypeCountMediaUploadsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MemoryMediaUploadWhereInput
+}
+
 
 export type BoardSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -754,9 +952,12 @@ export type BoardSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   createdAt?: boolean
   updatedAt?: boolean
   archivedAt?: boolean
+  storageUsedBytes?: boolean
+  storageReservedBytes?: boolean
   invitation?: boolean | Prisma.Board$invitationArgs<ExtArgs>
   members?: boolean | Prisma.Board$membersArgs<ExtArgs>
   memories?: boolean | Prisma.Board$memoriesArgs<ExtArgs>
+  mediaUploads?: boolean | Prisma.Board$mediaUploadsArgs<ExtArgs>
   _count?: boolean | Prisma.BoardCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["board"]>
 
@@ -769,6 +970,8 @@ export type BoardSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   createdAt?: boolean
   updatedAt?: boolean
   archivedAt?: boolean
+  storageUsedBytes?: boolean
+  storageReservedBytes?: boolean
   invitation?: boolean | Prisma.Board$invitationArgs<ExtArgs>
 }, ExtArgs["result"]["board"]>
 
@@ -781,6 +984,8 @@ export type BoardSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   createdAt?: boolean
   updatedAt?: boolean
   archivedAt?: boolean
+  storageUsedBytes?: boolean
+  storageReservedBytes?: boolean
   invitation?: boolean | Prisma.Board$invitationArgs<ExtArgs>
 }, ExtArgs["result"]["board"]>
 
@@ -793,13 +998,16 @@ export type BoardSelectScalar = {
   createdAt?: boolean
   updatedAt?: boolean
   archivedAt?: boolean
+  storageUsedBytes?: boolean
+  storageReservedBytes?: boolean
 }
 
-export type BoardOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "status" | "photoLimit" | "invitationId" | "createdAt" | "updatedAt" | "archivedAt", ExtArgs["result"]["board"]>
+export type BoardOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "status" | "photoLimit" | "invitationId" | "createdAt" | "updatedAt" | "archivedAt" | "storageUsedBytes" | "storageReservedBytes", ExtArgs["result"]["board"]>
 export type BoardInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   invitation?: boolean | Prisma.Board$invitationArgs<ExtArgs>
   members?: boolean | Prisma.Board$membersArgs<ExtArgs>
   memories?: boolean | Prisma.Board$memoriesArgs<ExtArgs>
+  mediaUploads?: boolean | Prisma.Board$mediaUploadsArgs<ExtArgs>
   _count?: boolean | Prisma.BoardCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type BoardIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -815,6 +1023,7 @@ export type $BoardPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     invitation: Prisma.$InvitationPayload<ExtArgs> | null
     members: Prisma.$BoardMemberPayload<ExtArgs>[]
     memories: Prisma.$MemoryPayload<ExtArgs>[]
+    mediaUploads: Prisma.$MemoryMediaUploadPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -825,6 +1034,8 @@ export type $BoardPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     createdAt: Date
     updatedAt: Date
     archivedAt: Date | null
+    storageUsedBytes: number
+    storageReservedBytes: number
   }, ExtArgs["result"]["board"]>
   composites: {}
 }
@@ -1222,6 +1433,7 @@ export interface Prisma__BoardClient<T, Null = never, ExtArgs extends runtime.Ty
   invitation<T extends Prisma.Board$invitationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Board$invitationArgs<ExtArgs>>): Prisma.Prisma__InvitationClient<runtime.Types.Result.GetResult<Prisma.$InvitationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   members<T extends Prisma.Board$membersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Board$membersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BoardMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   memories<T extends Prisma.Board$memoriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Board$memoriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MemoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  mediaUploads<T extends Prisma.Board$mediaUploadsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Board$mediaUploadsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MemoryMediaUploadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1259,6 +1471,8 @@ export interface BoardFieldRefs {
   readonly createdAt: Prisma.FieldRef<"Board", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Board", 'DateTime'>
   readonly archivedAt: Prisma.FieldRef<"Board", 'DateTime'>
+  readonly storageUsedBytes: Prisma.FieldRef<"Board", 'Int'>
+  readonly storageReservedBytes: Prisma.FieldRef<"Board", 'Int'>
 }
     
 
@@ -1724,6 +1938,30 @@ export type Board$memoriesArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.MemoryScalarFieldEnum | Prisma.MemoryScalarFieldEnum[]
+}
+
+/**
+ * Board.mediaUploads
+ */
+export type Board$mediaUploadsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MemoryMediaUpload
+   */
+  select?: Prisma.MemoryMediaUploadSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MemoryMediaUpload
+   */
+  omit?: Prisma.MemoryMediaUploadOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MemoryMediaUploadInclude<ExtArgs> | null
+  where?: Prisma.MemoryMediaUploadWhereInput
+  orderBy?: Prisma.MemoryMediaUploadOrderByWithRelationInput | Prisma.MemoryMediaUploadOrderByWithRelationInput[]
+  cursor?: Prisma.MemoryMediaUploadWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MemoryMediaUploadScalarFieldEnum | Prisma.MemoryMediaUploadScalarFieldEnum[]
 }
 
 /**

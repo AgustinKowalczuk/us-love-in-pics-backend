@@ -20,6 +20,23 @@ export const InvitationStatus = {
 export type InvitationStatus = (typeof InvitationStatus)[keyof typeof InvitationStatus]
 
 
+export const MemoryMediaUploadStatus = {
+  PENDING: 'PENDING',
+  COMPLETED: 'COMPLETED',
+  EXPIRED: 'EXPIRED'
+} as const
+
+export type MemoryMediaUploadStatus = (typeof MemoryMediaUploadStatus)[keyof typeof MemoryMediaUploadStatus]
+
+
+export const MemoryMediaDeletionStatus = {
+  PENDING: 'PENDING',
+  FAILED: 'FAILED'
+} as const
+
+export type MemoryMediaDeletionStatus = (typeof MemoryMediaDeletionStatus)[keyof typeof MemoryMediaDeletionStatus]
+
+
 export const BoardStatus = {
   ACTIVE: 'ACTIVE',
   ARCHIVED: 'ARCHIVED'

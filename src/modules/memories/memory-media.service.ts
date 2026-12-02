@@ -1,9 +1,7 @@
-
+import { env } from "../../config/env.js";
+import { storageService } from "../storage/storage.service.js";
 import { prisma } from "../../config/prisma.js";
-import {
-  lockBoard,
-  validateBoardAccess,
-} from "./memory-access.js";
+import { lockBoard, validateBoardAccess } from "./memory-access.js";
 import { validateMemoryComposition } from "./memory-composition.js";
 
 interface CreateMemoryMediaData {
@@ -66,7 +64,7 @@ function validateMediaData(
     description?: string | null;
   },
 ): void {
-    if (data.takenAt !== undefined && data.takenAt !== null) {
+  if (data.takenAt !== undefined && data.takenAt !== null) {
     const date = new Date(`${data.takenAt}T00:00:00.000Z`);
 
     if (
@@ -138,9 +136,7 @@ export async function createMemoryMedia(
         (item) => item.mediaType === "PHOTO",
       ).length;
 
-      const gifCount = media.filter(
-        (item) => item.mediaType === "GIF",
-      ).length;
+      const gifCount = media.filter((item) => item.mediaType === "GIF").length;
 
       validateMemoryComposition({
         photoCount: photoCount + (data.mediaType === "PHOTO" ? 1 : 0),
@@ -173,10 +169,7 @@ export async function createMemoryMedia(
 /**
  * Retrieves all media records belonging to a memory pin.
  */
-export async function getMemoryMedia(
-  userId: string,
-  memoryId: string,
-) {
+export async function getMemoryMedia(userId: string, memoryId: string) {
   return prisma.$transaction(async (tx) => {
     const memory = await tx.memory.findUnique({
       where: { id: memoryId },
@@ -200,7 +193,10 @@ export async function getMemoryMedia(
     }
 
     return tx.memoryMedia.findMany({
-      where: { memoryId },
+      where: {
+        memoryId,
+        deletionStatus: null,
+      },
       orderBy: { position: "asc" },
     });
   });
@@ -216,9 +212,7 @@ export async function updateMemoryMedia(
 ) {
   if (
     data.position !== undefined &&
-    (!Number.isInteger(data.position) ||
-      data.position < 1 ||
-      data.position > 3)
+    (!Number.isInteger(data.position) || data.position < 1 || data.position > 3)
   ) {
     throw new Error("INVALID_MEMORY_MEDIA_POSITION");
   }
@@ -232,16 +226,27 @@ export async function updateMemoryMedia(
 
       const existingMedia = await tx.memoryMedia.findUnique({
         where: { id: mediaId },
+        select: {
+          id: true,
+          mediaType: true,
+          takenAt: true,
+          description: true,
+          deletionStatus: true,
+        },
       });
 
       if (!existingMedia) {
         throw new Error("MEMORY_MEDIA_NOT_FOUND");
       }
 
+      if (existingMedia.deletionStatus !== null) {
+        throw new Error("MEMORY_MEDIA_PENDING_DELETION");
+      }
+
       const nextTakenAt =
         data.takenAt !== undefined
           ? data.takenAt
-          : existingMedia.takenAt?.toISOString().slice(0, 10) ?? null;
+          : (existingMedia.takenAt?.toISOString().slice(0, 10) ?? null);
 
       const nextDescription =
         data.description !== undefined
@@ -280,29 +285,195 @@ export async function updateMemoryMedia(
 }
 
 /**
- * Deletes media metadata after validating board access.
+ * Processes a pending media deletion outside the database transaction.
  */
-export async function deleteMemoryMedia(
-  userId: string,
-  mediaId: string,
-) {
-  const memory = await getMemoryMediaContext(mediaId);
+async function processMemoryMediaDeletion(mediaId: string) {
+  const media = await prisma.memoryMedia.findUnique({
+    where: { id: mediaId },
+    select: {
+      id: true,
+      storageKey: true,
+      sizeBytes: true,
+      deletionStatus: true,
+      memory: {
+        select: {
+          boardId: true,
+        },
+      },
+    },
+  });
+
+  if (!media || !media.deletionStatus) {
+    return null;
+  }
+
+  try {
+    await storageService.deleteObject({
+      storageKey: media.storageKey,
+    });
+  } catch (error) {
+    await prisma.memoryMedia.updateMany({
+      where: {
+        id: mediaId,
+        deletionStatus: {
+          in: ["PENDING", "FAILED"],
+        },
+      },
+      data: {
+        deletionStatus: "FAILED",
+      },
+    });
+
+    throw error;
+  }
 
   return prisma.$transaction(async (tx) => {
+    await lockBoard(tx, media.memory.boardId, "UPDATE");
+
+    const existingMedia = await tx.memoryMedia.findUnique({
+      where: { id: mediaId },
+    });
+
+    if (!existingMedia || !existingMedia.deletionStatus) {
+      return null;
+    }
+
+    const deletedMedia = await tx.memoryMedia.delete({
+      where: { id: mediaId },
+    });
+
+    await tx.board.update({
+      where: { id: media.memory.boardId },
+      data: {
+        storageUsedBytes: {
+          decrement: existingMedia.sizeBytes,
+        },
+      },
+    });
+
+    return deletedMedia;
+  });
+}
+
+/**
+ * Marks media for deletion and processes the storage object.
+ */
+export async function deleteMemoryMedia(userId: string, mediaId: string) {
+  const memory = await getMemoryMediaContext(mediaId);
+
+  await prisma.$transaction(async (tx) => {
     await lockBoard(tx, memory.boardId, "UPDATE");
     await validateBoardAccess(tx, userId, memory.boardId);
 
     const existingMedia = await tx.memoryMedia.findUnique({
       where: { id: mediaId },
-      select: { id: true },
+      select: {
+        id: true,
+        memory: {
+          select: {
+            boardId: true,
+          },
+        },
+      },
     });
 
-    if (!existingMedia) {
+    if (!existingMedia || existingMedia.memory.boardId !== memory.boardId) {
       throw new Error("MEMORY_MEDIA_NOT_FOUND");
     }
 
-    return tx.memoryMedia.delete({
+    await tx.memoryMedia.update({
       where: { id: mediaId },
+      data: {
+        deletionStatus: "PENDING",
+        deletionRequestedAt: new Date(),
+      },
     });
+  });
+
+  return processMemoryMediaDeletion(mediaId);
+}
+
+/**
+ * Retries pending and failed media deletions in batches.
+ */
+export async function processPendingMemoryMediaDeletions(batchSize = 50) {
+  const pendingMedia = await prisma.memoryMedia.findMany({
+    where: {
+      deletionStatus: {
+        in: ["PENDING", "FAILED"],
+      },
+    },
+    select: {
+      id: true,
+    },
+    orderBy: {
+      deletionRequestedAt: "asc",
+    },
+    take: batchSize,
+  });
+
+  let deletedCount = 0;
+
+  for (const media of pendingMedia) {
+    try {
+      const deleted = await processMemoryMediaDeletion(media.id);
+
+      if (deleted) {
+        deletedCount++;
+      }
+    } catch {
+      // Keep failed deletions available for the next retry.
+    }
+  }
+
+  return {
+    processed: pendingMedia.length,
+    deleted: deletedCount,
+  };
+}
+
+/**
+ * Generates a temporary download URL after validating board access.
+ */
+export async function getMemoryMediaDownloadUrl(
+  userId: string,
+  mediaId: string,
+) {
+  return prisma.$transaction(async (tx) => {
+    const media = await tx.memoryMedia.findUnique({
+      where: { id: mediaId },
+      select: {
+        storageKey: true,
+        deletionStatus: true,
+        memory: {
+          select: {
+            boardId: true,
+          },
+        },
+      },
+    });
+
+    if (!media) {
+      throw new Error("MEMORY_MEDIA_NOT_FOUND");
+    }
+
+    await lockBoard(tx, media.memory.boardId, "SHARE");
+    await validateBoardAccess(tx, userId, media.memory.boardId);
+
+    if (media.deletionStatus !== null) {
+      throw new Error("MEMORY_MEDIA_PENDING_DELETION");
+    }
+
+    const expiresInSeconds = env.R2_PRESIGNED_URL_EXPIRES_IN;
+
+    const downloadUrl = await storageService.createDownloadUrl({
+      storageKey: media.storageKey,
+      expiresInSeconds,
+    });
+
+    return {
+      downloadUrl,
+      expiresAt: new Date(Date.now() + expiresInSeconds * 1000),
+    };
   });
 }

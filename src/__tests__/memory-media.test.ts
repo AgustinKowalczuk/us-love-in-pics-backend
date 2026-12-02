@@ -1,11 +1,23 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { prisma } from "../config/prisma.js";
+
+const storageMocks = vi.hoisted(() => ({
+  createDownloadUrl: vi.fn(),
+  deleteObject: vi.fn(),
+}));
+
+vi.mock("../modules/storage/storage.service.js", () => ({
+  storageService: storageMocks,
+}));
+
 import {
   createMemoryMedia,
   getMemoryMedia,
+  getMemoryMediaDownloadUrl,
   updateMemoryMedia,
   deleteMemoryMedia,
+  processPendingMemoryMediaDeletions,
 } from "../modules/memories/memory-media.service.js";
 
 const DEFAULT_MEMORY_DATE = "2026-01-15";
@@ -89,15 +101,33 @@ async function createPhotoRecord(
   memoryId: string,
   position: number,
   storageKey = `photos/${position}.jpg`,
+  sizeBytes = 1024,
 ) {
-  return prisma.memoryMedia.create({
+  const media = await prisma.memoryMedia.create({
     data: {
       memoryId,
       mediaType: "PHOTO",
       storageKey,
+      sizeBytes,
       position,
     },
   });
+
+  const memory = await prisma.memory.findUniqueOrThrow({
+    where: { id: memoryId },
+    select: { boardId: true },
+  });
+
+  await prisma.board.update({
+    where: { id: memory.boardId },
+    data: {
+      storageUsedBytes: {
+        increment: sizeBytes,
+      },
+    },
+  });
+
+  return media;
 }
 
 /**
@@ -115,6 +145,14 @@ async function createNoteRecord(memoryId: string, position: number) {
 
 describe("Memory media service", () => {
   beforeEach(async () => {
+    vi.resetAllMocks();
+
+    storageMocks.createDownloadUrl.mockResolvedValue(
+      "https://example.com/presigned-download",
+    );
+
+    storageMocks.deleteObject.mockResolvedValue(undefined);
+
     await cleanDatabase();
   });
 
@@ -124,7 +162,6 @@ describe("Memory media service", () => {
     const outsider = await createUser("Outsider", "outsider@example.com");
 
     const board = await createBoardWithMembers(owner.id, partner.id);
-
     const memory = await createMemoryRecord(board.id, owner.id);
 
     return { owner, partner, outsider, board, memory };
@@ -431,7 +468,7 @@ describe("Memory media service", () => {
     });
 
     it("allows the partner to retrieve media", async () => {
-      const { owner, partner, memory } = await setup();
+      const { partner, memory } = await setup();
 
       await createPhotoRecord(memory.id, 1);
 
@@ -476,6 +513,132 @@ describe("Memory media service", () => {
       await expect(getMemoryMedia(owner.id, memory.id)).rejects.toThrow(
         "BOARD_NOT_FOUND",
       );
+    });
+
+    it("excludes media marked for deletion", async () => {
+      const { owner, memory } = await setup();
+
+      const pendingMedia = await createPhotoRecord(memory.id, 1);
+      const failedMedia = await createPhotoRecord(memory.id, 2);
+      const availableMedia = await createPhotoRecord(memory.id, 3);
+
+      await prisma.memoryMedia.update({
+        where: { id: pendingMedia.id },
+        data: { deletionStatus: "PENDING" },
+      });
+
+      await prisma.memoryMedia.update({
+        where: { id: failedMedia.id },
+        data: { deletionStatus: "FAILED" },
+      });
+
+      const media = await getMemoryMedia(owner.id, memory.id);
+
+      expect(media).toHaveLength(1);
+      expect(media[0].id).toBe(availableMedia.id);
+    });
+  });
+
+  describe("getMemoryMediaDownloadUrl()", () => {
+    it("generates a presigned download URL for an authorized member", async () => {
+      const { owner, memory } = await setup();
+
+      const media = await createPhotoRecord(memory.id, 1);
+
+      const result = await getMemoryMediaDownloadUrl(owner.id, media.id);
+
+      expect(result.downloadUrl).toBe("https://example.com/presigned-download");
+      expect(result.expiresAt.getTime()).toBeGreaterThan(Date.now());
+
+      expect(storageMocks.createDownloadUrl).toHaveBeenCalledWith(
+        expect.objectContaining({
+          storageKey: media.storageKey,
+          expiresInSeconds: expect.any(Number),
+        }),
+      );
+    });
+
+    it("allows the partner to generate a download URL", async () => {
+      const { partner, memory } = await setup();
+
+      const media = await createPhotoRecord(memory.id, 1);
+
+      const result = await getMemoryMediaDownloadUrl(partner.id, media.id);
+
+      expect(result.downloadUrl).toBe("https://example.com/presigned-download");
+    });
+
+    it("rejects an outsider", async () => {
+      const { outsider, memory } = await setup();
+
+      const media = await createPhotoRecord(memory.id, 1);
+
+      await expect(
+        getMemoryMediaDownloadUrl(outsider.id, media.id),
+      ).rejects.toThrow("NOT_BOARD_MEMBER");
+
+      expect(storageMocks.createDownloadUrl).not.toHaveBeenCalled();
+    });
+
+    it("rejects a missing media record", async () => {
+      const { owner } = await setup();
+
+      await expect(
+        getMemoryMediaDownloadUrl(
+          owner.id,
+          "00000000-0000-4000-8000-000000000000",
+        ),
+      ).rejects.toThrow("MEMORY_MEDIA_NOT_FOUND");
+
+      expect(storageMocks.createDownloadUrl).not.toHaveBeenCalled();
+    });
+
+    it("rejects downloads from an archived board", async () => {
+      const { owner, board, memory } = await setup();
+
+      const media = await createPhotoRecord(memory.id, 1);
+
+      await prisma.board.update({
+        where: { id: board.id },
+        data: { status: "ARCHIVED" },
+      });
+
+      await expect(
+        getMemoryMediaDownloadUrl(owner.id, media.id),
+      ).rejects.toThrow("BOARD_NOT_FOUND");
+
+      expect(storageMocks.createDownloadUrl).not.toHaveBeenCalled();
+    });
+
+    it("propagates storage provider errors", async () => {
+      const { owner, memory } = await setup();
+
+      const media = await createPhotoRecord(memory.id, 1);
+
+      storageMocks.createDownloadUrl.mockRejectedValue(
+        new Error("R2_DOWNLOAD_FAILED"),
+      );
+
+      await expect(
+        getMemoryMediaDownloadUrl(owner.id, media.id),
+      ).rejects.toThrow("R2_DOWNLOAD_FAILED");
+    });
+
+    it("rejects downloads for media marked for deletion", async () => {
+      const { owner, memory } = await setup();
+
+      const media = await createPhotoRecord(memory.id, 1);
+
+      await prisma.memoryMedia.update({
+        where: { id: media.id },
+        data: { deletionStatus: "PENDING" },
+      });
+
+      await expect(
+        getMemoryMediaDownloadUrl(owner.id, media.id),
+      ).rejects.toThrow("MEMORY_MEDIA_PENDING_DELETION");
+
+      expect(storageMocks.createDownloadUrl).not.toHaveBeenCalled();
     });
   });
 
@@ -610,13 +773,40 @@ describe("Memory media service", () => {
         }),
       ).rejects.toThrow("MEMORY_MEDIA_NOT_FOUND");
     });
-  });
 
-  describe("deleteMemoryMedia()", () => {
-    it("deletes a media record", async () => {
+    it("rejects updates for media marked for deletion", async () => {
       const { owner, memory } = await setup();
 
       const media = await createPhotoRecord(memory.id, 1);
+
+      await prisma.memoryMedia.update({
+        where: { id: media.id },
+        data: { deletionStatus: "FAILED" },
+      });
+
+      await expect(
+        updateMemoryMedia(owner.id, media.id, {
+          description: "Updated description",
+        }),
+      ).rejects.toThrow("MEMORY_MEDIA_PENDING_DELETION");
+    });
+  });
+
+  describe("deleteMemoryMedia()", () => {
+    it("deletes the storage object and media record, updating board storage", async () => {
+      const { owner, memory, board } = await setup();
+
+      const media = await createPhotoRecord(
+        memory.id,
+        1,
+        "photos/first.jpg",
+        1024,
+      );
+
+      await prisma.board.update({
+        where: { id: board.id },
+        data: { storageUsedBytes: 4096 },
+      });
 
       await deleteMemoryMedia(owner.id, media.id);
 
@@ -624,7 +814,16 @@ describe("Memory media service", () => {
         where: { id: media.id },
       });
 
+      const updatedBoard = await prisma.board.findUniqueOrThrow({
+        where: { id: board.id },
+      });
+
       expect(deleted).toBeNull();
+      expect(updatedBoard.storageUsedBytes).toBe(3072);
+
+      expect(storageMocks.deleteObject).toHaveBeenCalledWith({
+        storageKey: "photos/first.jpg",
+      });
     });
 
     it("allows the partner to delete media", async () => {
@@ -657,6 +856,147 @@ describe("Memory media service", () => {
       await expect(
         deleteMemoryMedia(owner.id, "00000000-0000-4000-8000-000000000000"),
       ).rejects.toThrow("MEMORY_MEDIA_NOT_FOUND");
+    });
+
+    it("keeps media metadata and storage usage when R2 deletion fails", async () => {
+      const { owner, memory, board } = await setup();
+
+      const media = await createPhotoRecord(
+        memory.id,
+        1,
+        "photos/first.jpg",
+        1024,
+      );
+
+      await prisma.board.update({
+        where: { id: board.id },
+        data: { storageUsedBytes: 4096 },
+      });
+
+      storageMocks.deleteObject.mockRejectedValue(
+        new Error("R2_DELETE_FAILED"),
+      );
+
+      await expect(deleteMemoryMedia(owner.id, media.id)).rejects.toThrow(
+        "R2_DELETE_FAILED",
+      );
+
+      const existingMedia = await prisma.memoryMedia.findUnique({
+        where: { id: media.id },
+      });
+
+      const updatedBoard = await prisma.board.findUniqueOrThrow({
+        where: { id: board.id },
+      });
+
+      expect(existingMedia).not.toBeNull();
+      expect(updatedBoard.storageUsedBytes).toBe(4096);
+      expect(existingMedia?.deletionStatus).toBe("FAILED");
+      expect(existingMedia?.deletionRequestedAt).not.toBeNull();
+    });
+
+    it("does not call R2 when an outsider attempts to delete media", async () => {
+      const { outsider, memory } = await setup();
+
+      const media = await createPhotoRecord(memory.id, 1);
+
+      await expect(deleteMemoryMedia(outsider.id, media.id)).rejects.toThrow(
+        "NOT_BOARD_MEMBER",
+      );
+
+      expect(storageMocks.deleteObject).not.toHaveBeenCalled();
+
+      const existingMedia = await prisma.memoryMedia.findUnique({
+        where: { id: media.id },
+      });
+
+      expect(existingMedia).not.toBeNull();
+    });
+
+    it("retries a failed deletion and releases board storage", async () => {
+      const { owner, memory, board } = await setup();
+
+      const media = await createPhotoRecord(
+        memory.id,
+        1,
+        "photos/retry.jpg",
+        1024,
+      );
+
+      storageMocks.deleteObject.mockRejectedValueOnce(
+        new Error("R2_DELETE_FAILED"),
+      );
+
+      await expect(deleteMemoryMedia(owner.id, media.id)).rejects.toThrow(
+        "R2_DELETE_FAILED",
+      );
+
+      storageMocks.deleteObject.mockResolvedValue(undefined);
+
+      const result = await processPendingMemoryMediaDeletions();
+
+      expect(result).toEqual({
+        processed: 1,
+        deleted: 1,
+      });
+
+      const deletedMedia = await prisma.memoryMedia.findUnique({
+        where: { id: media.id },
+      });
+
+      const updatedBoard = await prisma.board.findUniqueOrThrow({
+        where: { id: board.id },
+      });
+
+      expect(deletedMedia).toBeNull();
+      expect(updatedBoard.storageUsedBytes).toBe(0);
+      expect(storageMocks.deleteObject).toHaveBeenCalledTimes(2);
+    });
+
+    it("processes pending and failed deletions in batches", async () => {
+      const { memory, board } = await setup();
+
+      const firstMedia = await createPhotoRecord(memory.id, 1);
+      const secondMedia = await createPhotoRecord(memory.id, 2);
+
+      await prisma.memoryMedia.update({
+        where: { id: firstMedia.id },
+        data: {
+          deletionStatus: "PENDING",
+          deletionRequestedAt: new Date(),
+        },
+      });
+
+      await prisma.memoryMedia.update({
+        where: { id: secondMedia.id },
+        data: {
+          deletionStatus: "FAILED",
+          deletionRequestedAt: new Date(),
+        },
+      });
+
+      const result = await processPendingMemoryMediaDeletions();
+
+      expect(result).toEqual({
+        processed: 2,
+        deleted: 2,
+      });
+
+      const remainingMedia = await prisma.memoryMedia.findMany({
+        where: {
+          id: {
+            in: [firstMedia.id, secondMedia.id],
+          },
+        },
+      });
+
+      const updatedBoard = await prisma.board.findUniqueOrThrow({
+        where: { id: board.id },
+      });
+
+      expect(remainingMedia).toHaveLength(0);
+      expect(updatedBoard.storageUsedBytes).toBe(0);
+      expect(storageMocks.deleteObject).toHaveBeenCalledTimes(2);
     });
   });
 });
