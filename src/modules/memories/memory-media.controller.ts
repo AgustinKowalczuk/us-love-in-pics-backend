@@ -1,7 +1,7 @@
+
 import type { RequestHandler } from "express";
 
 import {
-  createMemoryMedia,
   getMemoryMedia,
   updateMemoryMedia,
   deleteMemoryMedia,
@@ -48,10 +48,6 @@ function handleMemoryMediaError(
       statusCode: 400,
       message: "Invalid memory media date",
     },
-    INVALID_MEMORY_MEDIA_STORAGE_KEY: {
-      statusCode: 400,
-      message: "Invalid memory media storage key",
-    },
     MEMORY_MEDIA_POSITION_TAKEN: {
       statusCode: 409,
       message: "The selected media position is already occupied",
@@ -74,47 +70,6 @@ function handleMemoryMediaError(
 
   next(error);
 }
-
-/**
- * Creates media metadata belonging to a memory pin.
- */
-export const createMemoryMediaController: RequestHandler = async (
-  req,
-  res,
-  next,
-) => {
-  const userId = req.session.userId;
-
-  if (!userId) {
-    res.status(401).json({
-      status: "error",
-      message: "Authentication required",
-    });
-    return;
-  }
-
-  try {
-    const memoryId = req.params.memoryId as string;
-    const { mediaType, storageKey, takenAt, description, position } =
-      req.body;
-
-    const media = await createMemoryMedia(userId, memoryId, {
-      mediaType,
-      storageKey,
-      ...(takenAt !== undefined && { takenAt }),
-      ...(description !== undefined && { description }),
-      position,
-    });
-
-    res.status(201).json({
-      status: "success",
-      message: "Memory media created successfully",
-      data: { media },
-    });
-  } catch (error) {
-    handleMemoryMediaError(error, next, res);
-  }
-};
 
 /**
  * Retrieves all media metadata belonging to a memory pin.

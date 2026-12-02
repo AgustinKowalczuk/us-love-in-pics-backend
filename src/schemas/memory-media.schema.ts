@@ -10,8 +10,7 @@ const mediaDateSchema = z
     const date = new Date(`${value}T00:00:00.000Z`);
 
     return (
-      !Number.isNaN(date.getTime()) &&
-      date.toISOString().slice(0, 10) === value
+      !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value
     );
   }, "Invalid media date");
 
@@ -28,18 +27,6 @@ export const memoryMediaMemoryParamsSchema = z.object({
 export const memoryMediaParamsSchema = z.object({
   id: z.string().uuid("Invalid memory media ID"),
 });
-/**
- * Validates the data required to create memory media metadata.
- */
-export const createMemoryMediaSchema = z
-  .object({
-    mediaType: z.enum(["PHOTO", "GIF"]),
-    storageKey: z.string().min(1).max(500),
-    takenAt: mediaDateSchema.optional(),
-    description: z.string().max(500).optional(),
-    position: z.number().int().min(1).max(3),
-  })
-  .strict();
 
 /**
  * Validates the data required to update memory media metadata.
