@@ -273,6 +273,13 @@ export type StringNullableFilter<$PrismaModel = never> = {
   not?: Prisma.NestedStringNullableFilter<$PrismaModel> | string | null
 }
 
+export type EnumMemoryMediaDeletionStatusNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.MemoryMediaDeletionStatus | Prisma.EnumMemoryMediaDeletionStatusFieldRefInput<$PrismaModel> | null
+  in?: $Enums.MemoryMediaDeletionStatus[] | Prisma.ListEnumMemoryMediaDeletionStatusFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.MemoryMediaDeletionStatus[] | Prisma.ListEnumMemoryMediaDeletionStatusFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumMemoryMediaDeletionStatusNullableFilter<$PrismaModel> | $Enums.MemoryMediaDeletionStatus | null
+}
+
 export type EnumMediaTypeWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.MediaType | Prisma.EnumMediaTypeFieldRefInput<$PrismaModel>
   in?: $Enums.MediaType[] | Prisma.ListEnumMediaTypeFieldRefInput<$PrismaModel>
@@ -299,6 +306,16 @@ export type StringNullableWithAggregatesFilter<$PrismaModel = never> = {
   _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
   _min?: Prisma.NestedStringNullableFilter<$PrismaModel>
   _max?: Prisma.NestedStringNullableFilter<$PrismaModel>
+}
+
+export type EnumMemoryMediaDeletionStatusNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MemoryMediaDeletionStatus | Prisma.EnumMemoryMediaDeletionStatusFieldRefInput<$PrismaModel> | null
+  in?: $Enums.MemoryMediaDeletionStatus[] | Prisma.ListEnumMemoryMediaDeletionStatusFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.MemoryMediaDeletionStatus[] | Prisma.ListEnumMemoryMediaDeletionStatusFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumMemoryMediaDeletionStatusNullableWithAggregatesFilter<$PrismaModel> | $Enums.MemoryMediaDeletionStatus | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMemoryMediaDeletionStatusNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMemoryMediaDeletionStatusNullableFilter<$PrismaModel>
 }
 
 export type JsonFilter<$PrismaModel = never> =
@@ -350,6 +367,23 @@ export type JsonWithAggregatesFilterBase<$PrismaModel = never> = {
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedJsonFilter<$PrismaModel>
   _max?: Prisma.NestedJsonFilter<$PrismaModel>
+}
+
+export type EnumMemoryMediaUploadStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.MemoryMediaUploadStatus | Prisma.EnumMemoryMediaUploadStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.MemoryMediaUploadStatus[] | Prisma.ListEnumMemoryMediaUploadStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MemoryMediaUploadStatus[] | Prisma.ListEnumMemoryMediaUploadStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMemoryMediaUploadStatusFilter<$PrismaModel> | $Enums.MemoryMediaUploadStatus
+}
+
+export type EnumMemoryMediaUploadStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MemoryMediaUploadStatus | Prisma.EnumMemoryMediaUploadStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.MemoryMediaUploadStatus[] | Prisma.ListEnumMemoryMediaUploadStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MemoryMediaUploadStatus[] | Prisma.ListEnumMemoryMediaUploadStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMemoryMediaUploadStatusWithAggregatesFilter<$PrismaModel> | $Enums.MemoryMediaUploadStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMemoryMediaUploadStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMemoryMediaUploadStatusFilter<$PrismaModel>
 }
 
 export type NestedUuidFilter<$PrismaModel = never> = {
@@ -621,6 +655,13 @@ export type NestedEnumMediaTypeFilter<$PrismaModel = never> = {
   not?: Prisma.NestedEnumMediaTypeFilter<$PrismaModel> | $Enums.MediaType
 }
 
+export type NestedEnumMemoryMediaDeletionStatusNullableFilter<$PrismaModel = never> = {
+  equals?: $Enums.MemoryMediaDeletionStatus | Prisma.EnumMemoryMediaDeletionStatusFieldRefInput<$PrismaModel> | null
+  in?: $Enums.MemoryMediaDeletionStatus[] | Prisma.ListEnumMemoryMediaDeletionStatusFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.MemoryMediaDeletionStatus[] | Prisma.ListEnumMemoryMediaDeletionStatusFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumMemoryMediaDeletionStatusNullableFilter<$PrismaModel> | $Enums.MemoryMediaDeletionStatus | null
+}
+
 export type NestedEnumMediaTypeWithAggregatesFilter<$PrismaModel = never> = {
   equals?: $Enums.MediaType | Prisma.EnumMediaTypeFieldRefInput<$PrismaModel>
   in?: $Enums.MediaType[] | Prisma.ListEnumMediaTypeFieldRefInput<$PrismaModel>
@@ -648,6 +689,16 @@ export type NestedStringNullableWithAggregatesFilter<$PrismaModel = never> = {
   _max?: Prisma.NestedStringNullableFilter<$PrismaModel>
 }
 
+export type NestedEnumMemoryMediaDeletionStatusNullableWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MemoryMediaDeletionStatus | Prisma.EnumMemoryMediaDeletionStatusFieldRefInput<$PrismaModel> | null
+  in?: $Enums.MemoryMediaDeletionStatus[] | Prisma.ListEnumMemoryMediaDeletionStatusFieldRefInput<$PrismaModel> | null
+  notIn?: $Enums.MemoryMediaDeletionStatus[] | Prisma.ListEnumMemoryMediaDeletionStatusFieldRefInput<$PrismaModel> | null
+  not?: Prisma.NestedEnumMemoryMediaDeletionStatusNullableWithAggregatesFilter<$PrismaModel> | $Enums.MemoryMediaDeletionStatus | null
+  _count?: Prisma.NestedIntNullableFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMemoryMediaDeletionStatusNullableFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMemoryMediaDeletionStatusNullableFilter<$PrismaModel>
+}
+
 export type NestedJsonFilter<$PrismaModel = never> =
 | Prisma.PatchUndefined<
     Prisma.Either<Required<NestedJsonFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>,
@@ -670,6 +721,23 @@ export type NestedJsonFilterBase<$PrismaModel = never> = {
   gt?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
   gte?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel>
   not?: runtime.InputJsonValue | Prisma.JsonFieldRefInput<$PrismaModel> | Prisma.JsonNullValueFilter
+}
+
+export type NestedEnumMemoryMediaUploadStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.MemoryMediaUploadStatus | Prisma.EnumMemoryMediaUploadStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.MemoryMediaUploadStatus[] | Prisma.ListEnumMemoryMediaUploadStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MemoryMediaUploadStatus[] | Prisma.ListEnumMemoryMediaUploadStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMemoryMediaUploadStatusFilter<$PrismaModel> | $Enums.MemoryMediaUploadStatus
+}
+
+export type NestedEnumMemoryMediaUploadStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.MemoryMediaUploadStatus | Prisma.EnumMemoryMediaUploadStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.MemoryMediaUploadStatus[] | Prisma.ListEnumMemoryMediaUploadStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.MemoryMediaUploadStatus[] | Prisma.ListEnumMemoryMediaUploadStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumMemoryMediaUploadStatusWithAggregatesFilter<$PrismaModel> | $Enums.MemoryMediaUploadStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumMemoryMediaUploadStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumMemoryMediaUploadStatusFilter<$PrismaModel>
 }
 
 

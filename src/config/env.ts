@@ -43,6 +43,23 @@ const envSchema = z.object({
   SMTP_PASSWORD: z.string().min(1, "SMTP_PASSWORD is required"),
 
   EMAIL_FROM: z.string().min(1, "EMAIL_FROM is required"),
+
+  R2_ACCOUNT_ID: z.string().min(1, "R2_ACCOUNT_ID is required"),
+
+  R2_ACCESS_KEY_ID: z.string().min(1, "R2_ACCESS_KEY_ID is required"),
+
+  R2_SECRET_ACCESS_KEY: z
+    .string()
+    .min(1, "R2_SECRET_ACCESS_KEY is required"),
+
+  R2_BUCKET_NAME: z.string().min(1, "R2_BUCKET_NAME is required"),
+
+  R2_PRESIGNED_URL_EXPIRES_IN: z.coerce
+    .number()
+    .int()
+    .min(1)
+    .max(604800)
+    .default(300),
 });
 
 const parsedEnv = envSchema.safeParse(process.env);

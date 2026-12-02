@@ -236,6 +236,7 @@ export type MemoryWhereInput = {
   author?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   media?: Prisma.MemoryMediaListRelationFilter
   notes?: Prisma.MemoryNoteListRelationFilter
+  uploads?: Prisma.MemoryMediaUploadListRelationFilter
 }
 
 export type MemoryOrderByWithRelationInput = {
@@ -250,6 +251,7 @@ export type MemoryOrderByWithRelationInput = {
   author?: Prisma.UserOrderByWithRelationInput
   media?: Prisma.MemoryMediaOrderByRelationAggregateInput
   notes?: Prisma.MemoryNoteOrderByRelationAggregateInput
+  uploads?: Prisma.MemoryMediaUploadOrderByRelationAggregateInput
 }
 
 export type MemoryWhereUniqueInput = Prisma.AtLeast<{
@@ -268,6 +270,7 @@ export type MemoryWhereUniqueInput = Prisma.AtLeast<{
   author?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   media?: Prisma.MemoryMediaListRelationFilter
   notes?: Prisma.MemoryNoteListRelationFilter
+  uploads?: Prisma.MemoryMediaUploadListRelationFilter
 }, "id" | "boardId_position">
 
 export type MemoryOrderByWithAggregationInput = {
@@ -308,6 +311,7 @@ export type MemoryCreateInput = {
   author: Prisma.UserCreateNestedOneWithoutMemoriesInput
   media?: Prisma.MemoryMediaCreateNestedManyWithoutMemoryInput
   notes?: Prisma.MemoryNoteCreateNestedManyWithoutMemoryInput
+  uploads?: Prisma.MemoryMediaUploadCreateNestedManyWithoutMemoryInput
 }
 
 export type MemoryUncheckedCreateInput = {
@@ -320,6 +324,7 @@ export type MemoryUncheckedCreateInput = {
   updatedAt?: Date | string
   media?: Prisma.MemoryMediaUncheckedCreateNestedManyWithoutMemoryInput
   notes?: Prisma.MemoryNoteUncheckedCreateNestedManyWithoutMemoryInput
+  uploads?: Prisma.MemoryMediaUploadUncheckedCreateNestedManyWithoutMemoryInput
 }
 
 export type MemoryUpdateInput = {
@@ -332,6 +337,7 @@ export type MemoryUpdateInput = {
   author?: Prisma.UserUpdateOneRequiredWithoutMemoriesNestedInput
   media?: Prisma.MemoryMediaUpdateManyWithoutMemoryNestedInput
   notes?: Prisma.MemoryNoteUpdateManyWithoutMemoryNestedInput
+  uploads?: Prisma.MemoryMediaUploadUpdateManyWithoutMemoryNestedInput
 }
 
 export type MemoryUncheckedUpdateInput = {
@@ -344,6 +350,7 @@ export type MemoryUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   media?: Prisma.MemoryMediaUncheckedUpdateManyWithoutMemoryNestedInput
   notes?: Prisma.MemoryNoteUncheckedUpdateManyWithoutMemoryNestedInput
+  uploads?: Prisma.MemoryMediaUploadUncheckedUpdateManyWithoutMemoryNestedInput
 }
 
 export type MemoryCreateManyInput = {
@@ -544,6 +551,20 @@ export type MemoryUpdateOneRequiredWithoutNotesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.MemoryUpdateToOneWithWhereWithoutNotesInput, Prisma.MemoryUpdateWithoutNotesInput>, Prisma.MemoryUncheckedUpdateWithoutNotesInput>
 }
 
+export type MemoryCreateNestedOneWithoutUploadsInput = {
+  create?: Prisma.XOR<Prisma.MemoryCreateWithoutUploadsInput, Prisma.MemoryUncheckedCreateWithoutUploadsInput>
+  connectOrCreate?: Prisma.MemoryCreateOrConnectWithoutUploadsInput
+  connect?: Prisma.MemoryWhereUniqueInput
+}
+
+export type MemoryUpdateOneRequiredWithoutUploadsNestedInput = {
+  create?: Prisma.XOR<Prisma.MemoryCreateWithoutUploadsInput, Prisma.MemoryUncheckedCreateWithoutUploadsInput>
+  connectOrCreate?: Prisma.MemoryCreateOrConnectWithoutUploadsInput
+  upsert?: Prisma.MemoryUpsertWithoutUploadsInput
+  connect?: Prisma.MemoryWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.MemoryUpdateToOneWithWhereWithoutUploadsInput, Prisma.MemoryUpdateWithoutUploadsInput>, Prisma.MemoryUncheckedUpdateWithoutUploadsInput>
+}
+
 export type MemoryCreateWithoutAuthorInput = {
   id?: string
   memoryDate: Date | string
@@ -553,6 +574,7 @@ export type MemoryCreateWithoutAuthorInput = {
   board: Prisma.BoardCreateNestedOneWithoutMemoriesInput
   media?: Prisma.MemoryMediaCreateNestedManyWithoutMemoryInput
   notes?: Prisma.MemoryNoteCreateNestedManyWithoutMemoryInput
+  uploads?: Prisma.MemoryMediaUploadCreateNestedManyWithoutMemoryInput
 }
 
 export type MemoryUncheckedCreateWithoutAuthorInput = {
@@ -564,6 +586,7 @@ export type MemoryUncheckedCreateWithoutAuthorInput = {
   updatedAt?: Date | string
   media?: Prisma.MemoryMediaUncheckedCreateNestedManyWithoutMemoryInput
   notes?: Prisma.MemoryNoteUncheckedCreateNestedManyWithoutMemoryInput
+  uploads?: Prisma.MemoryMediaUploadUncheckedCreateNestedManyWithoutMemoryInput
 }
 
 export type MemoryCreateOrConnectWithoutAuthorInput = {
@@ -614,6 +637,7 @@ export type MemoryCreateWithoutBoardInput = {
   author: Prisma.UserCreateNestedOneWithoutMemoriesInput
   media?: Prisma.MemoryMediaCreateNestedManyWithoutMemoryInput
   notes?: Prisma.MemoryNoteCreateNestedManyWithoutMemoryInput
+  uploads?: Prisma.MemoryMediaUploadCreateNestedManyWithoutMemoryInput
 }
 
 export type MemoryUncheckedCreateWithoutBoardInput = {
@@ -625,6 +649,7 @@ export type MemoryUncheckedCreateWithoutBoardInput = {
   updatedAt?: Date | string
   media?: Prisma.MemoryMediaUncheckedCreateNestedManyWithoutMemoryInput
   notes?: Prisma.MemoryNoteUncheckedCreateNestedManyWithoutMemoryInput
+  uploads?: Prisma.MemoryMediaUploadUncheckedCreateNestedManyWithoutMemoryInput
 }
 
 export type MemoryCreateOrConnectWithoutBoardInput = {
@@ -662,6 +687,7 @@ export type MemoryCreateWithoutMediaInput = {
   board: Prisma.BoardCreateNestedOneWithoutMemoriesInput
   author: Prisma.UserCreateNestedOneWithoutMemoriesInput
   notes?: Prisma.MemoryNoteCreateNestedManyWithoutMemoryInput
+  uploads?: Prisma.MemoryMediaUploadCreateNestedManyWithoutMemoryInput
 }
 
 export type MemoryUncheckedCreateWithoutMediaInput = {
@@ -673,6 +699,7 @@ export type MemoryUncheckedCreateWithoutMediaInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   notes?: Prisma.MemoryNoteUncheckedCreateNestedManyWithoutMemoryInput
+  uploads?: Prisma.MemoryMediaUploadUncheckedCreateNestedManyWithoutMemoryInput
 }
 
 export type MemoryCreateOrConnectWithoutMediaInput = {
@@ -700,6 +727,7 @@ export type MemoryUpdateWithoutMediaInput = {
   board?: Prisma.BoardUpdateOneRequiredWithoutMemoriesNestedInput
   author?: Prisma.UserUpdateOneRequiredWithoutMemoriesNestedInput
   notes?: Prisma.MemoryNoteUpdateManyWithoutMemoryNestedInput
+  uploads?: Prisma.MemoryMediaUploadUpdateManyWithoutMemoryNestedInput
 }
 
 export type MemoryUncheckedUpdateWithoutMediaInput = {
@@ -711,6 +739,7 @@ export type MemoryUncheckedUpdateWithoutMediaInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   notes?: Prisma.MemoryNoteUncheckedUpdateManyWithoutMemoryNestedInput
+  uploads?: Prisma.MemoryMediaUploadUncheckedUpdateManyWithoutMemoryNestedInput
 }
 
 export type MemoryCreateWithoutNotesInput = {
@@ -722,6 +751,7 @@ export type MemoryCreateWithoutNotesInput = {
   board: Prisma.BoardCreateNestedOneWithoutMemoriesInput
   author: Prisma.UserCreateNestedOneWithoutMemoriesInput
   media?: Prisma.MemoryMediaCreateNestedManyWithoutMemoryInput
+  uploads?: Prisma.MemoryMediaUploadCreateNestedManyWithoutMemoryInput
 }
 
 export type MemoryUncheckedCreateWithoutNotesInput = {
@@ -733,6 +763,7 @@ export type MemoryUncheckedCreateWithoutNotesInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   media?: Prisma.MemoryMediaUncheckedCreateNestedManyWithoutMemoryInput
+  uploads?: Prisma.MemoryMediaUploadUncheckedCreateNestedManyWithoutMemoryInput
 }
 
 export type MemoryCreateOrConnectWithoutNotesInput = {
@@ -760,6 +791,7 @@ export type MemoryUpdateWithoutNotesInput = {
   board?: Prisma.BoardUpdateOneRequiredWithoutMemoriesNestedInput
   author?: Prisma.UserUpdateOneRequiredWithoutMemoriesNestedInput
   media?: Prisma.MemoryMediaUpdateManyWithoutMemoryNestedInput
+  uploads?: Prisma.MemoryMediaUploadUpdateManyWithoutMemoryNestedInput
 }
 
 export type MemoryUncheckedUpdateWithoutNotesInput = {
@@ -771,6 +803,71 @@ export type MemoryUncheckedUpdateWithoutNotesInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   media?: Prisma.MemoryMediaUncheckedUpdateManyWithoutMemoryNestedInput
+  uploads?: Prisma.MemoryMediaUploadUncheckedUpdateManyWithoutMemoryNestedInput
+}
+
+export type MemoryCreateWithoutUploadsInput = {
+  id?: string
+  memoryDate: Date | string
+  position: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  board: Prisma.BoardCreateNestedOneWithoutMemoriesInput
+  author: Prisma.UserCreateNestedOneWithoutMemoriesInput
+  media?: Prisma.MemoryMediaCreateNestedManyWithoutMemoryInput
+  notes?: Prisma.MemoryNoteCreateNestedManyWithoutMemoryInput
+}
+
+export type MemoryUncheckedCreateWithoutUploadsInput = {
+  id?: string
+  boardId: string
+  authorId: string
+  memoryDate: Date | string
+  position: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  media?: Prisma.MemoryMediaUncheckedCreateNestedManyWithoutMemoryInput
+  notes?: Prisma.MemoryNoteUncheckedCreateNestedManyWithoutMemoryInput
+}
+
+export type MemoryCreateOrConnectWithoutUploadsInput = {
+  where: Prisma.MemoryWhereUniqueInput
+  create: Prisma.XOR<Prisma.MemoryCreateWithoutUploadsInput, Prisma.MemoryUncheckedCreateWithoutUploadsInput>
+}
+
+export type MemoryUpsertWithoutUploadsInput = {
+  update: Prisma.XOR<Prisma.MemoryUpdateWithoutUploadsInput, Prisma.MemoryUncheckedUpdateWithoutUploadsInput>
+  create: Prisma.XOR<Prisma.MemoryCreateWithoutUploadsInput, Prisma.MemoryUncheckedCreateWithoutUploadsInput>
+  where?: Prisma.MemoryWhereInput
+}
+
+export type MemoryUpdateToOneWithWhereWithoutUploadsInput = {
+  where?: Prisma.MemoryWhereInput
+  data: Prisma.XOR<Prisma.MemoryUpdateWithoutUploadsInput, Prisma.MemoryUncheckedUpdateWithoutUploadsInput>
+}
+
+export type MemoryUpdateWithoutUploadsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  memoryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  board?: Prisma.BoardUpdateOneRequiredWithoutMemoriesNestedInput
+  author?: Prisma.UserUpdateOneRequiredWithoutMemoriesNestedInput
+  media?: Prisma.MemoryMediaUpdateManyWithoutMemoryNestedInput
+  notes?: Prisma.MemoryNoteUpdateManyWithoutMemoryNestedInput
+}
+
+export type MemoryUncheckedUpdateWithoutUploadsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  boardId?: Prisma.StringFieldUpdateOperationsInput | string
+  authorId?: Prisma.StringFieldUpdateOperationsInput | string
+  memoryDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  position?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  media?: Prisma.MemoryMediaUncheckedUpdateManyWithoutMemoryNestedInput
+  notes?: Prisma.MemoryNoteUncheckedUpdateManyWithoutMemoryNestedInput
 }
 
 export type MemoryCreateManyAuthorInput = {
@@ -791,6 +888,7 @@ export type MemoryUpdateWithoutAuthorInput = {
   board?: Prisma.BoardUpdateOneRequiredWithoutMemoriesNestedInput
   media?: Prisma.MemoryMediaUpdateManyWithoutMemoryNestedInput
   notes?: Prisma.MemoryNoteUpdateManyWithoutMemoryNestedInput
+  uploads?: Prisma.MemoryMediaUploadUpdateManyWithoutMemoryNestedInput
 }
 
 export type MemoryUncheckedUpdateWithoutAuthorInput = {
@@ -802,6 +900,7 @@ export type MemoryUncheckedUpdateWithoutAuthorInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   media?: Prisma.MemoryMediaUncheckedUpdateManyWithoutMemoryNestedInput
   notes?: Prisma.MemoryNoteUncheckedUpdateManyWithoutMemoryNestedInput
+  uploads?: Prisma.MemoryMediaUploadUncheckedUpdateManyWithoutMemoryNestedInput
 }
 
 export type MemoryUncheckedUpdateManyWithoutAuthorInput = {
@@ -831,6 +930,7 @@ export type MemoryUpdateWithoutBoardInput = {
   author?: Prisma.UserUpdateOneRequiredWithoutMemoriesNestedInput
   media?: Prisma.MemoryMediaUpdateManyWithoutMemoryNestedInput
   notes?: Prisma.MemoryNoteUpdateManyWithoutMemoryNestedInput
+  uploads?: Prisma.MemoryMediaUploadUpdateManyWithoutMemoryNestedInput
 }
 
 export type MemoryUncheckedUpdateWithoutBoardInput = {
@@ -842,6 +942,7 @@ export type MemoryUncheckedUpdateWithoutBoardInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   media?: Prisma.MemoryMediaUncheckedUpdateManyWithoutMemoryNestedInput
   notes?: Prisma.MemoryNoteUncheckedUpdateManyWithoutMemoryNestedInput
+  uploads?: Prisma.MemoryMediaUploadUncheckedUpdateManyWithoutMemoryNestedInput
 }
 
 export type MemoryUncheckedUpdateManyWithoutBoardInput = {
@@ -861,11 +962,13 @@ export type MemoryUncheckedUpdateManyWithoutBoardInput = {
 export type MemoryCountOutputType = {
   media: number
   notes: number
+  uploads: number
 }
 
 export type MemoryCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   media?: boolean | MemoryCountOutputTypeCountMediaArgs
   notes?: boolean | MemoryCountOutputTypeCountNotesArgs
+  uploads?: boolean | MemoryCountOutputTypeCountUploadsArgs
 }
 
 /**
@@ -892,6 +995,13 @@ export type MemoryCountOutputTypeCountNotesArgs<ExtArgs extends runtime.Types.Ex
   where?: Prisma.MemoryNoteWhereInput
 }
 
+/**
+ * MemoryCountOutputType without action
+ */
+export type MemoryCountOutputTypeCountUploadsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.MemoryMediaUploadWhereInput
+}
+
 
 export type MemorySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -905,6 +1015,7 @@ export type MemorySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   author?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   media?: boolean | Prisma.Memory$mediaArgs<ExtArgs>
   notes?: boolean | Prisma.Memory$notesArgs<ExtArgs>
+  uploads?: boolean | Prisma.Memory$uploadsArgs<ExtArgs>
   _count?: boolean | Prisma.MemoryCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["memory"]>
 
@@ -948,6 +1059,7 @@ export type MemoryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   author?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   media?: boolean | Prisma.Memory$mediaArgs<ExtArgs>
   notes?: boolean | Prisma.Memory$notesArgs<ExtArgs>
+  uploads?: boolean | Prisma.Memory$uploadsArgs<ExtArgs>
   _count?: boolean | Prisma.MemoryCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type MemoryIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -966,6 +1078,7 @@ export type $MemoryPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     author: Prisma.$UserPayload<ExtArgs>
     media: Prisma.$MemoryMediaPayload<ExtArgs>[]
     notes: Prisma.$MemoryNotePayload<ExtArgs>[]
+    uploads: Prisma.$MemoryMediaUploadPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1373,6 +1486,7 @@ export interface Prisma__MemoryClient<T, Null = never, ExtArgs extends runtime.T
   author<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   media<T extends Prisma.Memory$mediaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Memory$mediaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MemoryMediaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   notes<T extends Prisma.Memory$notesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Memory$notesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MemoryNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  uploads<T extends Prisma.Memory$uploadsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Memory$uploadsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MemoryMediaUploadPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1855,6 +1969,30 @@ export type Memory$notesArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
   take?: number
   skip?: number
   distinct?: Prisma.MemoryNoteScalarFieldEnum | Prisma.MemoryNoteScalarFieldEnum[]
+}
+
+/**
+ * Memory.uploads
+ */
+export type Memory$uploadsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the MemoryMediaUpload
+   */
+  select?: Prisma.MemoryMediaUploadSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the MemoryMediaUpload
+   */
+  omit?: Prisma.MemoryMediaUploadOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.MemoryMediaUploadInclude<ExtArgs> | null
+  where?: Prisma.MemoryMediaUploadWhereInput
+  orderBy?: Prisma.MemoryMediaUploadOrderByWithRelationInput | Prisma.MemoryMediaUploadOrderByWithRelationInput[]
+  cursor?: Prisma.MemoryMediaUploadWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.MemoryMediaUploadScalarFieldEnum | Prisma.MemoryMediaUploadScalarFieldEnum[]
 }
 
 /**

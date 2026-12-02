@@ -1,15 +1,22 @@
-
 import { randomUUID } from "node:crypto";
 import request from "supertest";
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { prisma } from "../config/prisma.js";
 import { app } from "../app.js";
 
-const authenticatedAgents = new Map<
-  string,
-  ReturnType<typeof request.agent>
->();
+const storageMocks = vi.hoisted(() => ({
+  createUploadUrl: vi.fn(),
+  createDownloadUrl: vi.fn(),
+  getObjectMetadata: vi.fn(),
+  deleteObject: vi.fn(),
+}));
+
+vi.mock("../modules/storage/storage.service.js", () => ({
+  storageService: storageMocks,
+}));
+
+const authenticatedAgents = new Map<string, ReturnType<typeof request.agent>>();
 
 /**
  * Removes all records created by the route tests.
@@ -31,11 +38,7 @@ async function cleanDatabase() {
 /**
  * Registers a user and stores its authenticated session agent.
  */
-async function createUser(
-  name: string,
-  email: string,
-  verified = true,
-) {
+async function createUser(name: string, email: string, verified = true) {
   const agent = request.agent(app);
 
   const response = await agent.post("/api/v1/auth/register").send({
@@ -87,10 +90,7 @@ async function createAuthenticatedUser(
 /**
  * Creates a board with its owner and partner as active members.
  */
-async function createBoardWithMembers(
-  ownerId: string,
-  partnerId: string,
-) {
+async function createBoardWithMembers(ownerId: string, partnerId: string) {
   return prisma.board.create({
     data: {
       name: "Test Board",
@@ -141,6 +141,10 @@ async function createMemoryMediaRecord(
 }
 
 beforeEach(async () => {
+  vi.clearAllMocks();
+
+  storageMocks.deleteObject.mockResolvedValue(undefined);
+
   await cleanDatabase();
 });
 
@@ -429,9 +433,7 @@ describe("Memory media routes - GET /api/v1/memories/:memoryId/media", () => {
     await createBoardWithMembers(owner.id, partner.id);
     const agent = await createAuthenticatedUser("Owner", "owner@example.com");
 
-    const response = await agent.get(
-      `/api/v1/memories/${randomUUID()}/media`,
-    );
+    const response = await agent.get(`/api/v1/memories/${randomUUID()}/media`);
 
     expect(response.status).toBe(404);
   });

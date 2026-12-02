@@ -59,7 +59,8 @@ export const ModelName = {
   MemoryMedia: 'MemoryMedia',
   MemoryNote: 'MemoryNote',
   EmailVerificationToken: 'EmailVerificationToken',
-  UserSession: 'UserSession'
+  UserSession: 'UserSession',
+  MemoryMediaUpload: 'MemoryMediaUpload'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -117,7 +118,9 @@ export const BoardScalarFieldEnum = {
   invitationId: 'invitationId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
-  archivedAt: 'archivedAt'
+  archivedAt: 'archivedAt',
+  storageUsedBytes: 'storageUsedBytes',
+  storageReservedBytes: 'storageReservedBytes'
 } as const
 
 export type BoardScalarFieldEnum = (typeof BoardScalarFieldEnum)[keyof typeof BoardScalarFieldEnum]
@@ -157,7 +160,10 @@ export const MemoryMediaScalarFieldEnum = {
   takenAt: 'takenAt',
   description: 'description',
   position: 'position',
-  createdAt: 'createdAt'
+  createdAt: 'createdAt',
+  sizeBytes: 'sizeBytes',
+  deletionStatus: 'deletionStatus',
+  deletionRequestedAt: 'deletionRequestedAt'
 } as const
 
 export type MemoryMediaScalarFieldEnum = (typeof MemoryMediaScalarFieldEnum)[keyof typeof MemoryMediaScalarFieldEnum]
@@ -194,6 +200,26 @@ export const UserSessionScalarFieldEnum = {
 } as const
 
 export type UserSessionScalarFieldEnum = (typeof UserSessionScalarFieldEnum)[keyof typeof UserSessionScalarFieldEnum]
+
+
+export const MemoryMediaUploadScalarFieldEnum = {
+  id: 'id',
+  memoryId: 'memoryId',
+  storageKey: 'storageKey',
+  mediaType: 'mediaType',
+  contentType: 'contentType',
+  sizeBytes: 'sizeBytes',
+  takenAt: 'takenAt',
+  description: 'description',
+  position: 'position',
+  status: 'status',
+  expiresAt: 'expiresAt',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  boardId: 'boardId'
+} as const
+
+export type MemoryMediaUploadScalarFieldEnum = (typeof MemoryMediaUploadScalarFieldEnum)[keyof typeof MemoryMediaUploadScalarFieldEnum]
 
 
 export const SortOrder = {

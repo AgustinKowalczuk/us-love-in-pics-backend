@@ -28,10 +28,12 @@ export type AggregateMemoryMedia = {
 
 export type MemoryMediaAvgAggregateOutputType = {
   position: number | null
+  sizeBytes: number | null
 }
 
 export type MemoryMediaSumAggregateOutputType = {
   position: number | null
+  sizeBytes: number | null
 }
 
 export type MemoryMediaMinAggregateOutputType = {
@@ -43,6 +45,9 @@ export type MemoryMediaMinAggregateOutputType = {
   description: string | null
   position: number | null
   createdAt: Date | null
+  sizeBytes: number | null
+  deletionStatus: $Enums.MemoryMediaDeletionStatus | null
+  deletionRequestedAt: Date | null
 }
 
 export type MemoryMediaMaxAggregateOutputType = {
@@ -54,6 +59,9 @@ export type MemoryMediaMaxAggregateOutputType = {
   description: string | null
   position: number | null
   createdAt: Date | null
+  sizeBytes: number | null
+  deletionStatus: $Enums.MemoryMediaDeletionStatus | null
+  deletionRequestedAt: Date | null
 }
 
 export type MemoryMediaCountAggregateOutputType = {
@@ -65,16 +73,21 @@ export type MemoryMediaCountAggregateOutputType = {
   description: number
   position: number
   createdAt: number
+  sizeBytes: number
+  deletionStatus: number
+  deletionRequestedAt: number
   _all: number
 }
 
 
 export type MemoryMediaAvgAggregateInputType = {
   position?: true
+  sizeBytes?: true
 }
 
 export type MemoryMediaSumAggregateInputType = {
   position?: true
+  sizeBytes?: true
 }
 
 export type MemoryMediaMinAggregateInputType = {
@@ -86,6 +99,9 @@ export type MemoryMediaMinAggregateInputType = {
   description?: true
   position?: true
   createdAt?: true
+  sizeBytes?: true
+  deletionStatus?: true
+  deletionRequestedAt?: true
 }
 
 export type MemoryMediaMaxAggregateInputType = {
@@ -97,6 +113,9 @@ export type MemoryMediaMaxAggregateInputType = {
   description?: true
   position?: true
   createdAt?: true
+  sizeBytes?: true
+  deletionStatus?: true
+  deletionRequestedAt?: true
 }
 
 export type MemoryMediaCountAggregateInputType = {
@@ -108,6 +127,9 @@ export type MemoryMediaCountAggregateInputType = {
   description?: true
   position?: true
   createdAt?: true
+  sizeBytes?: true
+  deletionStatus?: true
+  deletionRequestedAt?: true
   _all?: true
 }
 
@@ -206,6 +228,9 @@ export type MemoryMediaGroupByOutputType = {
   description: string | null
   position: number
   createdAt: Date
+  sizeBytes: number
+  deletionStatus: $Enums.MemoryMediaDeletionStatus | null
+  deletionRequestedAt: Date | null
   _count: MemoryMediaCountAggregateOutputType | null
   _avg: MemoryMediaAvgAggregateOutputType | null
   _sum: MemoryMediaSumAggregateOutputType | null
@@ -240,6 +265,9 @@ export type MemoryMediaWhereInput = {
   description?: Prisma.StringNullableFilter<"MemoryMedia"> | string | null
   position?: Prisma.IntFilter<"MemoryMedia"> | number
   createdAt?: Prisma.DateTimeFilter<"MemoryMedia"> | Date | string
+  sizeBytes?: Prisma.IntFilter<"MemoryMedia"> | number
+  deletionStatus?: Prisma.EnumMemoryMediaDeletionStatusNullableFilter<"MemoryMedia"> | $Enums.MemoryMediaDeletionStatus | null
+  deletionRequestedAt?: Prisma.DateTimeNullableFilter<"MemoryMedia"> | Date | string | null
   memory?: Prisma.XOR<Prisma.MemoryScalarRelationFilter, Prisma.MemoryWhereInput>
 }
 
@@ -252,6 +280,9 @@ export type MemoryMediaOrderByWithRelationInput = {
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   position?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  sizeBytes?: Prisma.SortOrder
+  deletionStatus?: Prisma.SortOrderInput | Prisma.SortOrder
+  deletionRequestedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   memory?: Prisma.MemoryOrderByWithRelationInput
 }
 
@@ -268,6 +299,9 @@ export type MemoryMediaWhereUniqueInput = Prisma.AtLeast<{
   description?: Prisma.StringNullableFilter<"MemoryMedia"> | string | null
   position?: Prisma.IntFilter<"MemoryMedia"> | number
   createdAt?: Prisma.DateTimeFilter<"MemoryMedia"> | Date | string
+  sizeBytes?: Prisma.IntFilter<"MemoryMedia"> | number
+  deletionStatus?: Prisma.EnumMemoryMediaDeletionStatusNullableFilter<"MemoryMedia"> | $Enums.MemoryMediaDeletionStatus | null
+  deletionRequestedAt?: Prisma.DateTimeNullableFilter<"MemoryMedia"> | Date | string | null
   memory?: Prisma.XOR<Prisma.MemoryScalarRelationFilter, Prisma.MemoryWhereInput>
 }, "id" | "memoryId_position">
 
@@ -280,6 +314,9 @@ export type MemoryMediaOrderByWithAggregationInput = {
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   position?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  sizeBytes?: Prisma.SortOrder
+  deletionStatus?: Prisma.SortOrderInput | Prisma.SortOrder
+  deletionRequestedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.MemoryMediaCountOrderByAggregateInput
   _avg?: Prisma.MemoryMediaAvgOrderByAggregateInput
   _max?: Prisma.MemoryMediaMaxOrderByAggregateInput
@@ -299,6 +336,9 @@ export type MemoryMediaScalarWhereWithAggregatesInput = {
   description?: Prisma.StringNullableWithAggregatesFilter<"MemoryMedia"> | string | null
   position?: Prisma.IntWithAggregatesFilter<"MemoryMedia"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"MemoryMedia"> | Date | string
+  sizeBytes?: Prisma.IntWithAggregatesFilter<"MemoryMedia"> | number
+  deletionStatus?: Prisma.EnumMemoryMediaDeletionStatusNullableWithAggregatesFilter<"MemoryMedia"> | $Enums.MemoryMediaDeletionStatus | null
+  deletionRequestedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"MemoryMedia"> | Date | string | null
 }
 
 export type MemoryMediaCreateInput = {
@@ -309,6 +349,9 @@ export type MemoryMediaCreateInput = {
   description?: string | null
   position: number
   createdAt?: Date | string
+  sizeBytes?: number
+  deletionStatus?: $Enums.MemoryMediaDeletionStatus | null
+  deletionRequestedAt?: Date | string | null
   memory: Prisma.MemoryCreateNestedOneWithoutMediaInput
 }
 
@@ -321,6 +364,9 @@ export type MemoryMediaUncheckedCreateInput = {
   description?: string | null
   position: number
   createdAt?: Date | string
+  sizeBytes?: number
+  deletionStatus?: $Enums.MemoryMediaDeletionStatus | null
+  deletionRequestedAt?: Date | string | null
 }
 
 export type MemoryMediaUpdateInput = {
@@ -331,6 +377,9 @@ export type MemoryMediaUpdateInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  deletionStatus?: Prisma.NullableEnumMemoryMediaDeletionStatusFieldUpdateOperationsInput | $Enums.MemoryMediaDeletionStatus | null
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   memory?: Prisma.MemoryUpdateOneRequiredWithoutMediaNestedInput
 }
 
@@ -343,6 +392,9 @@ export type MemoryMediaUncheckedUpdateInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  deletionStatus?: Prisma.NullableEnumMemoryMediaDeletionStatusFieldUpdateOperationsInput | $Enums.MemoryMediaDeletionStatus | null
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type MemoryMediaCreateManyInput = {
@@ -354,6 +406,9 @@ export type MemoryMediaCreateManyInput = {
   description?: string | null
   position: number
   createdAt?: Date | string
+  sizeBytes?: number
+  deletionStatus?: $Enums.MemoryMediaDeletionStatus | null
+  deletionRequestedAt?: Date | string | null
 }
 
 export type MemoryMediaUpdateManyMutationInput = {
@@ -364,6 +419,9 @@ export type MemoryMediaUpdateManyMutationInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  deletionStatus?: Prisma.NullableEnumMemoryMediaDeletionStatusFieldUpdateOperationsInput | $Enums.MemoryMediaDeletionStatus | null
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type MemoryMediaUncheckedUpdateManyInput = {
@@ -375,6 +433,9 @@ export type MemoryMediaUncheckedUpdateManyInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  deletionStatus?: Prisma.NullableEnumMemoryMediaDeletionStatusFieldUpdateOperationsInput | $Enums.MemoryMediaDeletionStatus | null
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type MemoryMediaListRelationFilter = {
@@ -401,10 +462,14 @@ export type MemoryMediaCountOrderByAggregateInput = {
   description?: Prisma.SortOrder
   position?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  sizeBytes?: Prisma.SortOrder
+  deletionStatus?: Prisma.SortOrder
+  deletionRequestedAt?: Prisma.SortOrder
 }
 
 export type MemoryMediaAvgOrderByAggregateInput = {
   position?: Prisma.SortOrder
+  sizeBytes?: Prisma.SortOrder
 }
 
 export type MemoryMediaMaxOrderByAggregateInput = {
@@ -416,6 +481,9 @@ export type MemoryMediaMaxOrderByAggregateInput = {
   description?: Prisma.SortOrder
   position?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  sizeBytes?: Prisma.SortOrder
+  deletionStatus?: Prisma.SortOrder
+  deletionRequestedAt?: Prisma.SortOrder
 }
 
 export type MemoryMediaMinOrderByAggregateInput = {
@@ -427,10 +495,14 @@ export type MemoryMediaMinOrderByAggregateInput = {
   description?: Prisma.SortOrder
   position?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  sizeBytes?: Prisma.SortOrder
+  deletionStatus?: Prisma.SortOrder
+  deletionRequestedAt?: Prisma.SortOrder
 }
 
 export type MemoryMediaSumOrderByAggregateInput = {
   position?: Prisma.SortOrder
+  sizeBytes?: Prisma.SortOrder
 }
 
 export type MemoryMediaCreateNestedManyWithoutMemoryInput = {
@@ -479,6 +551,10 @@ export type EnumMediaTypeFieldUpdateOperationsInput = {
   set?: $Enums.MediaType
 }
 
+export type NullableEnumMemoryMediaDeletionStatusFieldUpdateOperationsInput = {
+  set?: $Enums.MemoryMediaDeletionStatus | null
+}
+
 export type MemoryMediaCreateWithoutMemoryInput = {
   id?: string
   mediaType: $Enums.MediaType
@@ -487,6 +563,9 @@ export type MemoryMediaCreateWithoutMemoryInput = {
   description?: string | null
   position: number
   createdAt?: Date | string
+  sizeBytes?: number
+  deletionStatus?: $Enums.MemoryMediaDeletionStatus | null
+  deletionRequestedAt?: Date | string | null
 }
 
 export type MemoryMediaUncheckedCreateWithoutMemoryInput = {
@@ -497,6 +576,9 @@ export type MemoryMediaUncheckedCreateWithoutMemoryInput = {
   description?: string | null
   position: number
   createdAt?: Date | string
+  sizeBytes?: number
+  deletionStatus?: $Enums.MemoryMediaDeletionStatus | null
+  deletionRequestedAt?: Date | string | null
 }
 
 export type MemoryMediaCreateOrConnectWithoutMemoryInput = {
@@ -537,6 +619,9 @@ export type MemoryMediaScalarWhereInput = {
   description?: Prisma.StringNullableFilter<"MemoryMedia"> | string | null
   position?: Prisma.IntFilter<"MemoryMedia"> | number
   createdAt?: Prisma.DateTimeFilter<"MemoryMedia"> | Date | string
+  sizeBytes?: Prisma.IntFilter<"MemoryMedia"> | number
+  deletionStatus?: Prisma.EnumMemoryMediaDeletionStatusNullableFilter<"MemoryMedia"> | $Enums.MemoryMediaDeletionStatus | null
+  deletionRequestedAt?: Prisma.DateTimeNullableFilter<"MemoryMedia"> | Date | string | null
 }
 
 export type MemoryMediaCreateManyMemoryInput = {
@@ -547,6 +632,9 @@ export type MemoryMediaCreateManyMemoryInput = {
   description?: string | null
   position: number
   createdAt?: Date | string
+  sizeBytes?: number
+  deletionStatus?: $Enums.MemoryMediaDeletionStatus | null
+  deletionRequestedAt?: Date | string | null
 }
 
 export type MemoryMediaUpdateWithoutMemoryInput = {
@@ -557,6 +645,9 @@ export type MemoryMediaUpdateWithoutMemoryInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  deletionStatus?: Prisma.NullableEnumMemoryMediaDeletionStatusFieldUpdateOperationsInput | $Enums.MemoryMediaDeletionStatus | null
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type MemoryMediaUncheckedUpdateWithoutMemoryInput = {
@@ -567,6 +658,9 @@ export type MemoryMediaUncheckedUpdateWithoutMemoryInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  deletionStatus?: Prisma.NullableEnumMemoryMediaDeletionStatusFieldUpdateOperationsInput | $Enums.MemoryMediaDeletionStatus | null
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 export type MemoryMediaUncheckedUpdateManyWithoutMemoryInput = {
@@ -577,6 +671,9 @@ export type MemoryMediaUncheckedUpdateManyWithoutMemoryInput = {
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   position?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  sizeBytes?: Prisma.IntFieldUpdateOperationsInput | number
+  deletionStatus?: Prisma.NullableEnumMemoryMediaDeletionStatusFieldUpdateOperationsInput | $Enums.MemoryMediaDeletionStatus | null
+  deletionRequestedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
 }
 
 
@@ -590,6 +687,9 @@ export type MemoryMediaSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   description?: boolean
   position?: boolean
   createdAt?: boolean
+  sizeBytes?: boolean
+  deletionStatus?: boolean
+  deletionRequestedAt?: boolean
   memory?: boolean | Prisma.MemoryDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["memoryMedia"]>
 
@@ -602,6 +702,9 @@ export type MemoryMediaSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   description?: boolean
   position?: boolean
   createdAt?: boolean
+  sizeBytes?: boolean
+  deletionStatus?: boolean
+  deletionRequestedAt?: boolean
   memory?: boolean | Prisma.MemoryDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["memoryMedia"]>
 
@@ -614,6 +717,9 @@ export type MemoryMediaSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   description?: boolean
   position?: boolean
   createdAt?: boolean
+  sizeBytes?: boolean
+  deletionStatus?: boolean
+  deletionRequestedAt?: boolean
   memory?: boolean | Prisma.MemoryDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["memoryMedia"]>
 
@@ -626,9 +732,12 @@ export type MemoryMediaSelectScalar = {
   description?: boolean
   position?: boolean
   createdAt?: boolean
+  sizeBytes?: boolean
+  deletionStatus?: boolean
+  deletionRequestedAt?: boolean
 }
 
-export type MemoryMediaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "memoryId" | "mediaType" | "storageKey" | "takenAt" | "description" | "position" | "createdAt", ExtArgs["result"]["memoryMedia"]>
+export type MemoryMediaOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "memoryId" | "mediaType" | "storageKey" | "takenAt" | "description" | "position" | "createdAt" | "sizeBytes" | "deletionStatus" | "deletionRequestedAt", ExtArgs["result"]["memoryMedia"]>
 export type MemoryMediaInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   memory?: boolean | Prisma.MemoryDefaultArgs<ExtArgs>
 }
@@ -653,6 +762,9 @@ export type $MemoryMediaPayload<ExtArgs extends runtime.Types.Extensions.Interna
     description: string | null
     position: number
     createdAt: Date
+    sizeBytes: number
+    deletionStatus: $Enums.MemoryMediaDeletionStatus | null
+    deletionRequestedAt: Date | null
   }, ExtArgs["result"]["memoryMedia"]>
   composites: {}
 }
@@ -1085,6 +1197,9 @@ export interface MemoryMediaFieldRefs {
   readonly description: Prisma.FieldRef<"MemoryMedia", 'String'>
   readonly position: Prisma.FieldRef<"MemoryMedia", 'Int'>
   readonly createdAt: Prisma.FieldRef<"MemoryMedia", 'DateTime'>
+  readonly sizeBytes: Prisma.FieldRef<"MemoryMedia", 'Int'>
+  readonly deletionStatus: Prisma.FieldRef<"MemoryMedia", 'MemoryMediaDeletionStatus'>
+  readonly deletionRequestedAt: Prisma.FieldRef<"MemoryMedia", 'DateTime'>
 }
     
 
