@@ -1,16 +1,7 @@
 import { env } from "../../config/env.js";
-import { storageService } from "../storage/storage.service.js";
 import { prisma } from "../../config/prisma.js";
+import { storageService } from "../storage/storage.service.js";
 import { lockBoard, validateBoardAccess } from "./memory-access.js";
-import { validateMemoryComposition } from "./memory-composition.js";
-
-interface CreateMemoryMediaData {
-  mediaType: "PHOTO" | "GIF";
-  storageKey: string;
-  takenAt?: string;
-  description?: string;
-  position: number;
-}
 
 interface UpdateMemoryMediaData {
   takenAt?: string | null;
@@ -55,15 +46,9 @@ async function getMemoryMediaContext(mediaId: string) {
 }
 
 /**
- * Validates media metadata before creating or updating a record.
+ * Validates media date metadata.
  */
-function validateMediaData(
-  mediaType: "PHOTO" | "GIF",
-  data: {
-    takenAt?: string | null;
-    description?: string | null;
-  },
-): void {
+function validateMediaData(data: { takenAt?: string | null }): void {
   if (data.takenAt !== undefined && data.takenAt !== null) {
     const date = new Date(`${data.takenAt}T00:00:00.000Z`);
 
@@ -74,95 +59,6 @@ function validateMediaData(
     ) {
       throw new Error("INVALID_MEMORY_MEDIA_DATE");
     }
-  }
-}
-
-/**
- * Creates media metadata after validating board access and pin composition.
- */
-export async function createMemoryMedia(
-  userId: string,
-  memoryId: string,
-  data: CreateMemoryMediaData,
-) {
-  if (
-    !Number.isInteger(data.position) ||
-    data.position < 1 ||
-    data.position > 3
-  ) {
-    throw new Error("INVALID_MEMORY_MEDIA_POSITION");
-  }
-
-  if (!data.storageKey.trim()) {
-    throw new Error("INVALID_MEMORY_MEDIA_STORAGE_KEY");
-  }
-
-  validateMediaData(data.mediaType, data);
-
-  const memory = await prisma.memory.findUnique({
-    where: { id: memoryId },
-    select: { id: true, boardId: true },
-  });
-
-  if (!memory) {
-    throw new Error("MEMORY_NOT_FOUND");
-  }
-
-  try {
-    return await prisma.$transaction(async (tx) => {
-      await lockBoard(tx, memory.boardId, "UPDATE");
-      await validateBoardAccess(tx, userId, memory.boardId);
-
-      const existingMemory = await tx.memory.findUnique({
-        where: { id: memoryId },
-        select: { id: true },
-      });
-
-      if (!existingMemory) {
-        throw new Error("MEMORY_NOT_FOUND");
-      }
-
-      const [media, noteCount] = await Promise.all([
-        tx.memoryMedia.findMany({
-          where: { memoryId },
-          select: { mediaType: true },
-        }),
-        tx.memoryNote.count({
-          where: { memoryId },
-        }),
-      ]);
-
-      const photoCount = media.filter(
-        (item) => item.mediaType === "PHOTO",
-      ).length;
-
-      const gifCount = media.filter((item) => item.mediaType === "GIF").length;
-
-      validateMemoryComposition({
-        photoCount: photoCount + (data.mediaType === "PHOTO" ? 1 : 0),
-        gifCount: gifCount + (data.mediaType === "GIF" ? 1 : 0),
-        noteCount,
-      });
-
-      return tx.memoryMedia.create({
-        data: {
-          memoryId,
-          mediaType: data.mediaType,
-          storageKey: data.storageKey,
-          takenAt: data.takenAt
-            ? new Date(`${data.takenAt}T00:00:00.000Z`)
-            : null,
-          description: data.description?.trim() || null,
-          position: data.position,
-        },
-      });
-    });
-  } catch (error) {
-    if (isPrismaUniqueConstraintError(error)) {
-      throw new Error("MEMORY_MEDIA_POSITION_TAKEN");
-    }
-
-    throw error;
   }
 }
 
@@ -228,7 +124,6 @@ export async function updateMemoryMedia(
         where: { id: mediaId },
         select: {
           id: true,
-          mediaType: true,
           takenAt: true,
           description: true,
           deletionStatus: true,
@@ -248,14 +143,8 @@ export async function updateMemoryMedia(
           ? data.takenAt
           : (existingMedia.takenAt?.toISOString().slice(0, 10) ?? null);
 
-      const nextDescription =
-        data.description !== undefined
-          ? data.description
-          : existingMedia.description;
-
-      validateMediaData(existingMedia.mediaType, {
+      validateMediaData({
         takenAt: nextTakenAt,
-        description: nextDescription,
       });
 
       return tx.memoryMedia.update({
