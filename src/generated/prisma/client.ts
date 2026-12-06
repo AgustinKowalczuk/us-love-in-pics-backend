@@ -96,3 +96,8 @@ export type MemoryMediaUpload = Prisma.MemoryMediaUploadModel
  * 
  */
 export type PasswordResetToken = Prisma.PasswordResetTokenModel
+/**
+ * Model EmailChangeToken
+ * 
+ */
+export type EmailChangeToken = Prisma.EmailChangeTokenModel
