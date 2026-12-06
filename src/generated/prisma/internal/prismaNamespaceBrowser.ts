@@ -60,7 +60,8 @@ export const ModelName = {
   MemoryNote: 'MemoryNote',
   EmailVerificationToken: 'EmailVerificationToken',
   UserSession: 'UserSession',
-  MemoryMediaUpload: 'MemoryMediaUpload'
+  MemoryMediaUpload: 'MemoryMediaUpload',
+  PasswordResetToken: 'PasswordResetToken'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -220,6 +221,18 @@ export const MemoryMediaUploadScalarFieldEnum = {
 } as const
 
 export type MemoryMediaUploadScalarFieldEnum = (typeof MemoryMediaUploadScalarFieldEnum)[keyof typeof MemoryMediaUploadScalarFieldEnum]
+
+
+export const PasswordResetTokenScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  tokenHash: 'tokenHash',
+  expiresAt: 'expiresAt',
+  usedAt: 'usedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type PasswordResetTokenScalarFieldEnum = (typeof PasswordResetTokenScalarFieldEnum)[keyof typeof PasswordResetTokenScalarFieldEnum]
 
 
 export const SortOrder = {
