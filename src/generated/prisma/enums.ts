@@ -67,3 +67,11 @@ export const MediaType = {
 } as const
 
 export type MediaType = (typeof MediaType)[keyof typeof MediaType]
+
+
+export const StorageObjectDeletionStatus = {
+  PENDING: 'PENDING',
+  FAILED: 'FAILED'
+} as const
+
+export type StorageObjectDeletionStatus = (typeof StorageObjectDeletionStatus)[keyof typeof StorageObjectDeletionStatus]

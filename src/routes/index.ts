@@ -8,18 +8,20 @@ import profileRoutes from "../modules/profile/profile.routes.js";
 import memoryNoteRoutes from "../modules/memories/memory-note.routes.js";
 import memoryMediaRoutes from "../modules/memories/memory-media.routes.js";
 import invitationRoutes from "../modules/invitations/invitation.routes.js";
+import accountDeletionRoutes from "../modules/account/account-deletion.routes.js";
 import emailVerificationRoutes from "../modules/email-verification/email-verification.routes.js";
 
 const apiRouter = Router();
 
 apiRouter.use("/auth", authRoutes);
-apiRouter.use("/health", healthRouter);
-apiRouter.use("/email-verification", emailVerificationRoutes);
-apiRouter.use("/invitations", invitationRoutes);
 apiRouter.use("/boards", boardRoutes);
+apiRouter.use("/users", profileRoutes);
+apiRouter.use("/health", healthRouter);
 apiRouter.use("/memories", memoryRoutes);
 apiRouter.use("/memories", memoryNoteRoutes);
 apiRouter.use("/memories", memoryMediaRoutes);
-apiRouter.use("/users", profileRoutes);
+apiRouter.use("/invitations", invitationRoutes);
+apiRouter.use("/account", accountDeletionRoutes);
+apiRouter.use("/email-verification", emailVerificationRoutes);
 
 export default apiRouter;

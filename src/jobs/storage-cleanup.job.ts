@@ -1,10 +1,6 @@
-
-import {
-  expirePendingMemoryMediaUploads,
-} from "../modules/memory-media-upload/memory-media-upload.service.js";
-import {
-  processPendingMemoryMediaDeletions,
-} from "../modules/memories/memory-media.service.js";
+import { expirePendingMemoryMediaUploads } from "../modules/memory-media-upload/memory-media-upload.service.js";
+import { processPendingMemoryMediaDeletions } from "../modules/memories/memory-media.service.js";
+import { processPendingStorageObjectDeletions } from "../modules/storage/storage-object-deletion.service.js";
 
 const CLEANUP_INTERVAL_MS = 5 * 60 * 1000;
 const CLEANUP_BATCH_SIZE = 50;
@@ -47,6 +43,10 @@ export function startStorageCleanupJob(): () => Promise<void> {
 
       await runCleanupTask("Pending media deletions", () =>
         processPendingMemoryMediaDeletions(CLEANUP_BATCH_SIZE),
+      );
+
+      await runCleanupTask("Pending storage object deletions", () =>
+        processPendingStorageObjectDeletions(CLEANUP_BATCH_SIZE),
       );
     })().finally(() => {
       currentRun = null;

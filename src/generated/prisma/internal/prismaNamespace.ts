@@ -408,7 +408,8 @@ export const ModelName = {
   UserSession: 'UserSession',
   MemoryMediaUpload: 'MemoryMediaUpload',
   PasswordResetToken: 'PasswordResetToken',
-  EmailChangeToken: 'EmailChangeToken'
+  EmailChangeToken: 'EmailChangeToken',
+  StorageObjectDeletion: 'StorageObjectDeletion'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -424,7 +425,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "invitation" | "board" | "boardMember" | "memory" | "memoryMedia" | "memoryNote" | "emailVerificationToken" | "userSession" | "memoryMediaUpload" | "passwordResetToken" | "emailChangeToken"
+    modelProps: "user" | "invitation" | "board" | "boardMember" | "memory" | "memoryMedia" | "memoryNote" | "emailVerificationToken" | "userSession" | "memoryMediaUpload" | "passwordResetToken" | "emailChangeToken" | "storageObjectDeletion"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1316,6 +1317,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    StorageObjectDeletion: {
+      payload: Prisma.$StorageObjectDeletionPayload<ExtArgs>
+      fields: Prisma.StorageObjectDeletionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.StorageObjectDeletionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StorageObjectDeletionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.StorageObjectDeletionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StorageObjectDeletionPayload>
+        }
+        findFirst: {
+          args: Prisma.StorageObjectDeletionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StorageObjectDeletionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.StorageObjectDeletionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StorageObjectDeletionPayload>
+        }
+        findMany: {
+          args: Prisma.StorageObjectDeletionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StorageObjectDeletionPayload>[]
+        }
+        create: {
+          args: Prisma.StorageObjectDeletionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StorageObjectDeletionPayload>
+        }
+        createMany: {
+          args: Prisma.StorageObjectDeletionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.StorageObjectDeletionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StorageObjectDeletionPayload>[]
+        }
+        delete: {
+          args: Prisma.StorageObjectDeletionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StorageObjectDeletionPayload>
+        }
+        update: {
+          args: Prisma.StorageObjectDeletionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StorageObjectDeletionPayload>
+        }
+        deleteMany: {
+          args: Prisma.StorageObjectDeletionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.StorageObjectDeletionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.StorageObjectDeletionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StorageObjectDeletionPayload>[]
+        }
+        upsert: {
+          args: Prisma.StorageObjectDeletionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$StorageObjectDeletionPayload>
+        }
+        aggregate: {
+          args: Prisma.StorageObjectDeletionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateStorageObjectDeletion>
+        }
+        groupBy: {
+          args: Prisma.StorageObjectDeletionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StorageObjectDeletionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.StorageObjectDeletionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.StorageObjectDeletionCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1523,6 +1598,20 @@ export const EmailChangeTokenScalarFieldEnum = {
 export type EmailChangeTokenScalarFieldEnum = (typeof EmailChangeTokenScalarFieldEnum)[keyof typeof EmailChangeTokenScalarFieldEnum]
 
 
+export const StorageObjectDeletionScalarFieldEnum = {
+  id: 'id',
+  storageKey: 'storageKey',
+  status: 'status',
+  notBefore: 'notBefore',
+  attempts: 'attempts',
+  lastError: 'lastError',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StorageObjectDeletionScalarFieldEnum = (typeof StorageObjectDeletionScalarFieldEnum)[keyof typeof StorageObjectDeletionScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1724,6 +1813,20 @@ export type ListEnumMemoryMediaUploadStatusFieldRefInput<$PrismaModel> = FieldRe
 
 
 /**
+ * Reference to a field of type 'StorageObjectDeletionStatus'
+ */
+export type EnumStorageObjectDeletionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StorageObjectDeletionStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'StorageObjectDeletionStatus[]'
+ */
+export type ListEnumStorageObjectDeletionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StorageObjectDeletionStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -1899,6 +2002,7 @@ export type GlobalOmitConfig = {
   memoryMediaUpload?: Prisma.MemoryMediaUploadOmit
   passwordResetToken?: Prisma.PasswordResetTokenOmit
   emailChangeToken?: Prisma.EmailChangeTokenOmit
+  storageObjectDeletion?: Prisma.StorageObjectDeletionOmit
 }
 
 /* Types for Logging */

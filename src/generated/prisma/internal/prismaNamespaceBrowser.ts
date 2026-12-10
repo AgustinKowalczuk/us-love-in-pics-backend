@@ -62,7 +62,8 @@ export const ModelName = {
   UserSession: 'UserSession',
   MemoryMediaUpload: 'MemoryMediaUpload',
   PasswordResetToken: 'PasswordResetToken',
-  EmailChangeToken: 'EmailChangeToken'
+  EmailChangeToken: 'EmailChangeToken',
+  StorageObjectDeletion: 'StorageObjectDeletion'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -247,6 +248,20 @@ export const EmailChangeTokenScalarFieldEnum = {
 } as const
 
 export type EmailChangeTokenScalarFieldEnum = (typeof EmailChangeTokenScalarFieldEnum)[keyof typeof EmailChangeTokenScalarFieldEnum]
+
+
+export const StorageObjectDeletionScalarFieldEnum = {
+  id: 'id',
+  storageKey: 'storageKey',
+  status: 'status',
+  notBefore: 'notBefore',
+  attempts: 'attempts',
+  lastError: 'lastError',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type StorageObjectDeletionScalarFieldEnum = (typeof StorageObjectDeletionScalarFieldEnum)[keyof typeof StorageObjectDeletionScalarFieldEnum]
 
 
 export const SortOrder = {

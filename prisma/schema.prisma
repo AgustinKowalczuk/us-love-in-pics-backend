@@ -46,6 +46,11 @@ enum MediaType {
   GIF
 }
 
+enum StorageObjectDeletionStatus {
+  PENDING
+  FAILED
+}
+
 model User {
   id              String    @id @default(uuid()) @db.Uuid
   name            String    @db.VarChar(100)
@@ -60,8 +65,8 @@ model User {
   boardMemberships        BoardMember[]
   memories                Memory[]
   emailVerificationTokens EmailVerificationToken[]
-  passwordResetTokens PasswordResetToken[]
-  emailChangeTokens EmailChangeToken[]
+  passwordResetTokens     PasswordResetToken[]
+  emailChangeTokens       EmailChangeToken[]
 
   @@map("users")
 }
@@ -266,4 +271,18 @@ model EmailChangeToken {
   @@index([userId])
   @@index([expiresAt])
   @@map("email_change_tokens")
+}
+
+model StorageObjectDeletion {
+  id         String                      @id @default(uuid()) @db.Uuid
+  storageKey String                      @unique @map("storage_key") @db.VarChar(500)
+  status     StorageObjectDeletionStatus @default(PENDING)
+  notBefore  DateTime                    @default(now()) @map("not_before")
+  attempts   Int                         @default(0)
+  lastError  String?                     @map("last_error") @db.Text
+  createdAt  DateTime                    @default(now()) @map("created_at")
+  updatedAt  DateTime                    @updatedAt @map("updated_at")
+
+  @@index([status, notBefore])
+  @@map("storage_object_deletions")
 }

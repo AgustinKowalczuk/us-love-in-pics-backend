@@ -386,6 +386,23 @@ export type EnumMemoryMediaUploadStatusWithAggregatesFilter<$PrismaModel = never
   _max?: Prisma.NestedEnumMemoryMediaUploadStatusFilter<$PrismaModel>
 }
 
+export type EnumStorageObjectDeletionStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.StorageObjectDeletionStatus | Prisma.EnumStorageObjectDeletionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.StorageObjectDeletionStatus[] | Prisma.ListEnumStorageObjectDeletionStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StorageObjectDeletionStatus[] | Prisma.ListEnumStorageObjectDeletionStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStorageObjectDeletionStatusFilter<$PrismaModel> | $Enums.StorageObjectDeletionStatus
+}
+
+export type EnumStorageObjectDeletionStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.StorageObjectDeletionStatus | Prisma.EnumStorageObjectDeletionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.StorageObjectDeletionStatus[] | Prisma.ListEnumStorageObjectDeletionStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StorageObjectDeletionStatus[] | Prisma.ListEnumStorageObjectDeletionStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStorageObjectDeletionStatusWithAggregatesFilter<$PrismaModel> | $Enums.StorageObjectDeletionStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumStorageObjectDeletionStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumStorageObjectDeletionStatusFilter<$PrismaModel>
+}
+
 export type NestedUuidFilter<$PrismaModel = never> = {
   equals?: string | Prisma.StringFieldRefInput<$PrismaModel>
   in?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
@@ -738,6 +755,23 @@ export type NestedEnumMemoryMediaUploadStatusWithAggregatesFilter<$PrismaModel =
   _count?: Prisma.NestedIntFilter<$PrismaModel>
   _min?: Prisma.NestedEnumMemoryMediaUploadStatusFilter<$PrismaModel>
   _max?: Prisma.NestedEnumMemoryMediaUploadStatusFilter<$PrismaModel>
+}
+
+export type NestedEnumStorageObjectDeletionStatusFilter<$PrismaModel = never> = {
+  equals?: $Enums.StorageObjectDeletionStatus | Prisma.EnumStorageObjectDeletionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.StorageObjectDeletionStatus[] | Prisma.ListEnumStorageObjectDeletionStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StorageObjectDeletionStatus[] | Prisma.ListEnumStorageObjectDeletionStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStorageObjectDeletionStatusFilter<$PrismaModel> | $Enums.StorageObjectDeletionStatus
+}
+
+export type NestedEnumStorageObjectDeletionStatusWithAggregatesFilter<$PrismaModel = never> = {
+  equals?: $Enums.StorageObjectDeletionStatus | Prisma.EnumStorageObjectDeletionStatusFieldRefInput<$PrismaModel>
+  in?: $Enums.StorageObjectDeletionStatus[] | Prisma.ListEnumStorageObjectDeletionStatusFieldRefInput<$PrismaModel>
+  notIn?: $Enums.StorageObjectDeletionStatus[] | Prisma.ListEnumStorageObjectDeletionStatusFieldRefInput<$PrismaModel>
+  not?: Prisma.NestedEnumStorageObjectDeletionStatusWithAggregatesFilter<$PrismaModel> | $Enums.StorageObjectDeletionStatus
+  _count?: Prisma.NestedIntFilter<$PrismaModel>
+  _min?: Prisma.NestedEnumStorageObjectDeletionStatusFilter<$PrismaModel>
+  _max?: Prisma.NestedEnumStorageObjectDeletionStatusFilter<$PrismaModel>
 }
 
 
