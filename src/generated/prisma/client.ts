@@ -101,3 +101,8 @@ export type PasswordResetToken = Prisma.PasswordResetTokenModel
  * 
  */
 export type EmailChangeToken = Prisma.EmailChangeTokenModel
+/**
+ * Model StorageObjectDeletion
+ * 
+ */
+export type StorageObjectDeletion = Prisma.StorageObjectDeletionModel
